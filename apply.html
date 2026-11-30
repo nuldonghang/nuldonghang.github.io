@@ -795,6 +795,32 @@ footer{font-size:16.5px}
   .mbar .diag{background:#0E8A96;color:#fff}
 }
 </style>
+<!-- 2026-12-01 PC 오른쪽 빠른 메뉴(홈페이지와 같음, 이 페이지에서는 「무료 진단」 대신 「홈페이지」) -->
+<style>
+.quick{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;align-items:center;gap:10px}
+.quick .q{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
+.quick .q i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 4px 14px rgba(7,20,51,.18);color:#0B1D45;font-style:normal;transition:transform .15s}
+.quick .q:hover i{transform:translateY(-2px)}
+.quick .q svg{width:23px;height:23px}
+.quick .q span{font-size:11.5px;font-weight:700;color:#3a4658;background:rgba(255,255,255,.92);padding:1px 7px;border-radius:8px;white-space:nowrap}
+.quick .go i{background:#0B1D45;color:#fff}
+.quick .blog i{font-weight:800;font-size:23px;line-height:1;color:#03C75A}
+.quick .kakao i{background:#FEE500;color:#3A1D1D}
+.quick .talk i{background:#03C75A;color:#fff}
+.quick .up i{background:#2E7D4F;color:#fff}
+.quick .map i{color:#1E6FD9}
+@media (prefers-reduced-motion: reduce){.quick .q i{transition:none}}
+@media (max-width:1100px){.quick{display:none}}
+</style>
+<nav class="quick" aria-label="빠른 메뉴">
+  <a class="q blog" href="https://blog.naver.com/nuldonghang" target="_blank" rel="noopener"><i>b</i><span>블로그</span></a>
+  <a class="q" href="tel:01077028496"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg></i><span>전화 상담</span></a>
+  <a class="q kakao" href="https://pf.kakao.com/_ixfCjX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 상담"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.65 1.75 4.98 4.4 6.3l-.9 3.3c-.08.3.26.54.52.37l3.95-2.6c.5.06 1 .1 1.53.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg></i><span>카카오톡</span></a>
+  <a class="q talk" href="https://talk.naver.com/ct/wio0fjr" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l-4.5 3.6V17H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm4 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></i><span>네이버 톡톡</span></a>
+  <a class="q map" href="index.html#location"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a7 7 0 0 0-7 7c0 5.2 7 12 7 12s7-6.8 7-12a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg></i><span>오시는 길</span></a>
+  <a class="q go" href="index.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg></i><span>홈페이지</span></a>
+  <a class="q up" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><span>맨 위로</span></a>
+</nav>
 <nav class="mbar" aria-label="빠른 상담">
   <a class="call" href="tel:01077028496"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>전화 상담</a>
   <a class="kakao" href="https://pf.kakao.com/_ixfCjX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 상담"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.650 1.75 4.98 4.4 6.3l-.9 3.3c-.08.3.26.54.52.37l3.95-2.6c.5.06 1 .1 1.53.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg>카카오톡</a>
