@@ -774,11 +774,6 @@ footer{font-size:16.5px}
         데이터 출처: 조달청 나라장터 오픈API, 한국산업단지공단 팩토리온 공장등록정보
       </div>
     </div>
-    <div>
-      <div class="tel">010-7702-8496</div>
-      <div style="margin-top:6px"><a href="mailto:algowith@naver.com">algowith@naver.com</a> · 카카오톡 algowith</div>
-      <div style="margin-top:4px"><a href="https://blog.naver.com/nuldonghang" target="_blank" rel="noopener">blog.naver.com/nuldonghang</a></div>
-    </div>
   </div>
 </footer>
 <!-- 2026-12-01 모바일 하단 단추 5개(홈페이지와 같음): 전화 · 카카오톡 · 네이버 톡톡 · 이메일 · 홈페이지 가기(이 페이지에서만 무료진단 신청 대신) -->
@@ -811,6 +806,18 @@ footer{font-size:16.5px}
 .quick .map i{color:#1E6FD9}
 @media (prefers-reduced-motion: reduce){.quick .q i{transition:none}}
 @media (max-width:1100px){.quick{display:none}}
+/* 2026-12-01 PC 빠른 메뉴: 위 머리글과 겹치지 않게 아래쪽에 붙이고 조금 작게 */
+.quick:not(.mfloat){top:auto;bottom:20px;transform:none;gap:8px}
+.quick:not(.mfloat) .q i{width:46px;height:46px}
+.quick:not(.mfloat) .q svg{width:21px;height:21px}
+.quick:not(.mfloat) .q span{font-size:11px}
+@media (max-height:720px){
+  .quick:not(.mfloat){gap:5px;bottom:12px}
+  .quick:not(.mfloat) .q{gap:2px}
+  .quick:not(.mfloat) .q i{width:38px;height:38px}
+  .quick:not(.mfloat) .q svg{width:18px;height:18px}
+  .quick:not(.mfloat) .q span{font-size:10.5px;padding:0 6px}
+}
 </style>
 <nav class="quick" aria-label="빠른 메뉴">
   <a class="q blog" href="https://blog.naver.com/nuldonghang" target="_blank" rel="noopener"><i>b</i><span>블로그</span></a>

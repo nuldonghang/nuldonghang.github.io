@@ -540,6 +540,18 @@ section.block.ph{padding-top:0}
 .quick .map i{color:#1E6FD9}
 @media (prefers-reduced-motion: reduce){.quick .q i{transition:none}}
 @media (max-width:1100px){.quick{display:none}}
+/* 2026-12-01 PC 빠른 메뉴: 위 머리글과 겹치지 않게 아래쪽에 붙이고 조금 작게 */
+.quick:not(.mfloat){top:auto;bottom:20px;transform:none;gap:8px}
+.quick:not(.mfloat) .q i{width:46px;height:46px}
+.quick:not(.mfloat) .q svg{width:21px;height:21px}
+.quick:not(.mfloat) .q span{font-size:11px}
+@media (max-height:720px){
+  .quick:not(.mfloat){gap:5px;bottom:12px}
+  .quick:not(.mfloat) .q{gap:2px}
+  .quick:not(.mfloat) .q i{width:38px;height:38px}
+  .quick:not(.mfloat) .q svg{width:18px;height:18px}
+  .quick:not(.mfloat) .q span{font-size:10.5px;padding:0 6px}
+}
 /* 모바일·태블릿: 카카오톡·네이버 톡톡 두 버튼만 오른쪽 아래에 */
 .quick.mfloat{display:none}
 @media (max-width:1100px){
