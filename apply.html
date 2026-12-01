@@ -234,6 +234,9 @@ footer{font-size:15px}
 .sbtn[hidden]{display:none}
 .sendtip{margin:12px 0 0;font-size:15px;color:var(--ink-2);line-height:1.7}
 .sendtip.ok{color:#1D6B45;font-weight:600}
+.agree-more{margin:4px 0 14px;font-size:14px;color:#6b7486;line-height:1.6}
+.agree-more summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.agree-more p{margin:8px 0 0}
 @media (max-width:640px){.sendgrid{grid-template-columns:1fr 1fr}}
 
 /* 11/30 보내기 단추 한 줄(아이콘 + 이름), 내용 복사 없음 */
@@ -693,16 +696,17 @@ footer{font-size:16.5px}
           <textarea id="memo" name="memo" placeholder="현재 상황이나 알고 싶은 점을 적어 주세요."></textarea>
         </div>
 
-        <div class="consent">
-          <b>안내</b> — 알림 메일·문자를 받으시려면 아래 동의가 필요합니다.
-          「정보통신망 이용촉진 및 정보보호 등에 관한 법률」 제50조에 따라 <b>동의하신 분께만</b> 보내며,
-          수신거부는 언제든 한 번의 연락으로 처리됩니다. 알려 주신 정보는 상담 목적으로만 쓰고 제3자에게 제공하지 않습니다.
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="agree1"> <span><b>(필수)</b> 개인정보 수집·이용 동의</span></label>
+          <label class="chk"><input type="checkbox" id="agree2"> <span>(선택) 공고·제도 안내 받기 (메일·문자)</span></label>
         </div>
 
-        <div class="checks">
-          <label class="chk"><input type="checkbox" id="agree1"> <span><b>(필수)</b> 상담을 위해 연락처를 수집·이용하는 데 동의합니다.</span></label>
-          <label class="chk"><input type="checkbox" id="agree2"> <span>(선택) 공고 알림·조달 제도 변경 안내를 메일·문자로 받겠습니다.</span></label>
-        </div>
+        <details class="agree-more">
+          <summary>상담에만 쓰고 1년 뒤 삭제합니다 · 자세히</summary>
+          <p><b>수집·이용</b> — 목적: 무료 진단 상담 / 항목: 회사·단체명, 성함, 연락처, 품목(선택: 이메일, 소재지 등 신청서에 적은 내용) / 기간: 1년 / 거부할 수 있으며, 거부하면 신청이 어렵습니다.</p>
+          <p><b>안내 받기</b> — 동의하신 분께만 보내며 언제든 수신을 거부할 수 있습니다. 제3자에게 제공하지 않습니다.</p>
+        </details>
+
 
         <p class="err" id="err"></p>
         <button class="btn" type="submit">보내기</button>
@@ -769,7 +773,6 @@ footer{font-size:16.5px}
         <b style="margin-bottom:0"><a href="index.html" style="color:#fff;text-decoration:none">늘동행 행정사사무소</a></b>
         <span style="font-size:13px;color:#9AACB5">사업자등록번호 635-08-03570</span>
       </div>
-      <div>공공조달 · 기업행정 — 중소·벤처기업의 공공조달 진입과 성장을 돕습니다.</div>
       <div class="src">
         데이터 출처: 조달청 나라장터 오픈API, 한국산업단지공단 팩토리온 공장등록정보
       </div>
@@ -846,7 +849,6 @@ footer{font-size:16.5px}
   var mail = document.getElementById('mail');
   var OFFICE = '01077028496';
   var MAIL = 'algowith@naver.com';
-
   // 주소 끝의 ?s= 값으로 유입경로를 자동 기록한다 (인쇄물·채널마다 다른 QR)
   var 경로표 = {
     dm1:'우편 DM 1차', dm2:'우편 DM 2차', dm3:'우편 DM 3차',
@@ -916,6 +918,8 @@ footer{font-size:16.5px}
       + '&body=' + encodeURIComponent(text));
     result.classList.add('on');
     result.scrollIntoView({block:'nearest'});
+    // 통계: 「보내기」를 누른 횟수만 기록(입력한 내용은 보내지 않음)
+    if(window.gtag) gtag('event','apply_send',{form_field:window.CUR_TAB||'tp1'});
   });
 
 
@@ -950,6 +954,7 @@ footer{font-size:16.5px}
 <!-- 구글 애널리틱스 (방문 통계) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J59RKBS5BR"></script>
 <script>
+if(location.hostname==='127.0.0.1'||location.hostname==='localhost') window['ga-disable-G-J59RKBS5BR']=true;  // 내 PC 시험은 통계 제외
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());

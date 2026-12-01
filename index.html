@@ -428,8 +428,8 @@ section.block.tint{background:var(--tint);border-top:0}
 .desk dt{color:var(--ink-3)}
 .desk dd{margin:0;user-select:all}
 .desk dd a{color:var(--grow);font-weight:600}
-.contact .btn.white{background:var(--navy);color:#fff}
-.contact .btn.white:hover{background:#13296A}
+.contact .btn.white{background:var(--grow);border-color:var(--grow);color:#fff}  /* 2026-12-01 무료 진단 신청은 머리글 단추와 같은 초록 */
+.contact .btn.white:hover{background:#246640;border-color:#246640}
 .contact .btn.white-line{border-color:var(--rule);color:var(--ink);background:rgba(255,255,255,.7)}
 .contact .btn.white-line:hover{border-color:var(--ink)}
 
@@ -613,7 +613,7 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
         <div class="sub"><a href="#fields">업무 분야</a><a href="#route">단계별 지원</a><a href="#process">진행 절차</a></div></div>
       <div class="item"><a href="#writing">블로그</a></div>
       <div class="item"><a href="#contact">상담 문의<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-        <div class="sub"><a href="#contact">전화 · 연락처</a><a href="https://pf.kakao.com/_ixfCjX/chat" target="_blank" rel="noopener">카카오톡 상담</a><a href="https://talk.naver.com/ct/wio0fjr" target="_blank" rel="noopener">네이버 톡톡 상담</a><a href="apply.html">무료 진단 신청</a></div></div>
+        <div class="sub"><a href="#contact">전화 · 연락처</a><a href="https://pf.kakao.com/_ixfCjX/chat" target="_blank" rel="noopener">카카오톡 상담</a><a href="https://talk.naver.com/ct/wio0fjr" target="_blank" rel="noopener">네이버 톡톡 상담</a></div></div>
     </nav>
     <div class="head-r">
       <a class="head-tel num" href="tel:01077028496"><small>상담 전화</small>010-7702-8496</a>
@@ -907,15 +907,12 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
       </div>
       <div class="desk">
         <a class="tel" href="tel:01077028496">010-7702-8496</a>
-        <span class="tel-label">전화 · 문자 상담, 카카오톡 상담도 가능합니다.</span>
         <div class="row">
           <a class="btn white" href="apply.html">무료 진단 신청하기</a>
           <a class="btn white-line" href="tel:01077028496">전화 걸기</a>
           <a class="btn white-line" href="#location">찾아오시는 길</a>
         </div>
         <dl>
-          <div><dt>카카오톡</dt><dd><a href="https://pf.kakao.com/_ixfCjX/chat" target="_blank" rel="noopener"><span class="pc-t">늘동행 행정사사무소 채널</span><span class="m-t">카카오톡으로 문의하기</span></a></dd></div>
-          <div><dt>네이버 톡톡</dt><dd><a href="https://talk.naver.com/ct/wio0fjr" target="_blank" rel="noopener">톡톡으로 문의하기</a></dd></div>
           <div><dt>이메일</dt><dd>algowith@naver.com</dd></div>
           <div><dt>사업자등록번호</dt><dd>635-08-03570</dd></div>
         </dl>
@@ -1045,11 +1042,15 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
   root.classList.add('js-pages');
   var links=[].slice.call(document.querySelectorAll('.nav .item > a[href^="#"]'));
   var mob=window.matchMedia('(max-width:760px)');
+  // 방문 통계에서 세부 화면을 구분하도록 화면마다 문서 제목을 바꾼다
+  var HOME=document.title;
+  var NAMES={about:'대표 소개',mi:'MI 소개',location:'찾아오시는 길',fields:'업무 분야',route:'단계별 지원',process:'진행 절차',writing:'블로그',contact:'상담 문의'};
   function show(hash,jump){
     var id=(hash||'').replace('#','');
     var target=id?document.getElementById(id):null;
     var page=target&&target.getAttribute('data-page')?target.getAttribute('data-page'):(target&&target.closest('[data-page]')?target.closest('[data-page]').getAttribute('data-page'):'home');
     if(id==='top')page='home';
+    document.title=NAMES[page]?NAMES[page]+' | 늘동행 행정사사무소':HOME;
     // 휴대폰(760px 이하): 「사무소 소개」「업무 분야」는 묶인 세부 페이지를 한 화면에 이어서 보여 줌
     var grp=[page];
     if(mob.matches)links.forEach(function(a){var own=(a.getAttribute('data-pages')||'').split(' ');if(own.indexOf(page)>=0)grp=own;});
@@ -1070,12 +1071,12 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
     if(!a)return;
     var h=a.getAttribute('href');
     if(a.classList.contains('up')){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return;}
-    if(h==='#'||h==='#top'){e.preventDefault();try{history.pushState(null,'',location.pathname+location.search);}catch(_){}show('',true);return;}
+    if(h==='#'||h==='#top'){e.preventDefault();show('',true);try{history.pushState(null,'',location.pathname+location.search);}catch(_){}return;}
     var t=document.querySelector(h);
     if(!t||!(t.getAttribute('data-page')||t.closest('[data-page]')))return;
     e.preventDefault();
-    try{history.pushState(null,'',h);}catch(_){}
     show(h,true);
+    try{history.pushState(null,'',h);}catch(_){}
     if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   });
   window.addEventListener('popstate',function(){show(location.hash,true);});
@@ -1129,6 +1130,7 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
 <!-- 구글 애널리틱스 (방문 통계) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J59RKBS5BR"></script>
 <script>
+if(location.hostname==='127.0.0.1'||location.hostname==='localhost') window['ga-disable-G-J59RKBS5BR']=true;  // 내 PC 시험은 통계 제외
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
