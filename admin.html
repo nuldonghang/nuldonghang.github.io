@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>늘동행 관리자</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#EEF2F6}iframe{display:block;width:100%;height:100%;border:0}</style></head><body>
+<iframe id="f" title="늘동행 관리자" allow="clipboard-write"></iframe>
+<script>
+var EXEC='https://script.google.com/macros/s/AKfycby-bBsoMxvrpupLATIE439stSYOYxoIqV0KvF5SbDPCtITbUnmMPqcYd76pXjAjmgxC/exec',OK=['stats','manual','strategy','sys','cert'],f=document.getElementById('f');
+function show(p,push){p=OK.indexOf(p)>=0?p:'';f.src=EXEC+'?w=1'+(p?'&page='+p:'');if(push)history.pushState({p:p},'',p?'#'+p:location.pathname+location.search)}
+addEventListener('message',function(e){if(!/\.googleusercontent\.com$/.test(new URL(e.origin).hostname))return;if(e.data&&e.data.nd==='go')show(e.data.page,true)});
+addEventListener('popstate',function(){show(location.hash.slice(1),false)});
+show(location.hash.slice(1),false);
+</script></body></html>
