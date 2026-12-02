@@ -957,6 +957,8 @@ footer{font-size:16.5px}
 // 12/2 「내 기기」 표시: 주소 끝에 ?me=on 을 한 번 열면 그 브라우저는 통계에서 빠짐(?me=off 로 해제) · 저장소와 쿠키 두 곳에 적어 하나가 지워져도 되살림
 (function(){try{var C='ndh_me=1; max-age=315360000; path=/; SameSite=Lax',ck=/(?:^|; )ndh_me=1/.test(document.cookie),ls=localStorage.getItem('ndh_me')==='1',q=location.search.match(/[?&]me=(on|off)\b/);if(q){if(q[1]==='on'){ls=ck=true;}else{ls=ck=false;localStorage.removeItem('ndh_me');document.cookie='ndh_me=; max-age=0; path=/';}alert(q[1]==='on'?'이 브라우저는 이제 방문 통계에서 빠집니다.':'이 브라우저도 다시 방문 통계에 잡힙니다.');history.replaceState(null,'',location.pathname+location.hash);}window.NDH_ME=ls||ck;if(window.NDH_ME){localStorage.setItem('ndh_me','1');document.cookie=C;}}catch(e){}})();
 if(window.NDH_ME||location.hostname==='127.0.0.1'||location.hostname==='localhost') window['ga-disable-G-J59RKBS5BR']=true;  // 내 기기·내 PC 시험은 통계 제외
+// 12/2 앱 안 브라우저(네이버 블로그·카카오톡)용: 맨 아래 바닥글을 4초 안에 5번 누르면 「내 기기」 표시 켜기/끄기
+(function(){var n=0,t=0;document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('footer'))return;var now=Date.now();if(now-t>4000)n=0;t=now;if(++n<5)return;n=0;try{if(window.NDH_ME){localStorage.removeItem('ndh_me');document.cookie='ndh_me=; max-age=0; path=/';window.NDH_ME=false;alert('이 브라우저도 다시 방문 통계에 잡힙니다.');}else{localStorage.setItem('ndh_me','1');document.cookie='ndh_me=1; max-age=315360000; path=/; SameSite=Lax';window.NDH_ME=true;window['ga-disable-G-J59RKBS5BR']=true;alert('이 브라우저는 이제 방문 통계에서 빠집니다.');}}catch(x){}});})();
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
