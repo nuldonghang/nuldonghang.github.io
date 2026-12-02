@@ -512,7 +512,7 @@ section.block.ph{padding-top:0}
 .m-grid p{position:relative;font-size:17px;line-height:1.7;color:var(--ink-2)}
 @media (prefers-reduced-motion: reduce){.m-grid > div{transition:none}.m-grid > div:hover{transform:none}}
 
-/* 찾아오시는 길: 카카오맵 약도 + 주소 (2026-11-27) */
+/* 오시는 길: 카카오맵 약도 + 주소 (2026-11-27) */
 .loc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 56px;align-items:start}
 @media (max-width:900px){.loc{grid-template-columns:1fr}}
 .loc dl{margin:0;border-top:2px solid var(--head-ink)}
@@ -572,7 +572,7 @@ section.block.ph{padding-top:0}
   .mbar .call{background:#fff;color:var(--navy)}
   .mbar .kakao{background:#FEE500;color:#3A1D1D}
   .mbar .talk{background:#03C75A;color:#fff}
-  .mbar .mail{background:var(--navy);color:#fff}
+  .mbar .mail{background:#fff;color:var(--navy)}  /* 12/2 이메일도 흰 바탕 */
   /* 2026-12-01: 다섯째 단추 「무료 진단 신청」(apply.html) — 12/2 연락처 아래 「무료 진단 신청하기」 단추와 같은 초록 */
   .mbar{grid-template-columns:repeat(5,1fr)}
   .mbar a{font-size:12px;letter-spacing:-.05em}
@@ -590,7 +590,7 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
   .contact .m-t{display:inline}
   .nav .item.open .sub{display:none !important}          /* 단추를 눌러도 펼침 메뉴 없이 바로 이동 */
   .js-pages main{display:flex;flex-direction:column}
-  .js-pages main > #location{order:2}                     /* 사무소 소개: 대표 소개 → MI 소개 → 찾아오시는 길 순서 */
+  .js-pages main > #location{order:2}                     /* 사무소 소개: 대표 소개 → MI 소개 → 오시는 길 순서 */
   #mi .mi-row{display:none}                               /* MI 소개의 로고1·로고2 칸 숨김 */
   .contact .desk .row a[href="apply.html"]{display:none}  /* 무료 진단 신청은 연락처 아래 단추로 */
   .contact .desk .m-apply{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:22px}
@@ -608,7 +608,7 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
     <a class="brand" href="#top" aria-label="늘동행 행정사사무소 처음으로"><svg class="logo" viewBox="0 0 1699 222" role="img" aria-label="늘동행 행정사·공공조달관리사"><use href="#logo-h"/></svg></a>
     <nav class="nav" aria-label="주요 메뉴">
       <div class="item"><a href="#about" data-pages="about mi location">사무소<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-        <div class="sub"><a href="#about">대표 소개</a><a href="#mi">MI 소개</a><a href="#location">찾아오시는 길</a></div></div>
+        <div class="sub"><a href="#about">대표 소개</a><a href="#mi">MI 소개</a><a href="#location">오시는 길</a></div></div>
       <div class="item"><a href="#fields" data-pages="fields route process">대행 업무<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
         <div class="sub"><a href="#fields">업무 분야</a><a href="#route">단계별 지원</a><a href="#process">진행 절차</a></div></div>
       <div class="item"><a href="#writing">블로그</a></div>
@@ -693,7 +693,7 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
   <section class="block" id="location" data-page="location">
     <div class="wrap">
       <div class="sh">
-        <div><span class="no">찾아오시는 길</span></div>
+        <div><span class="no">오시는 길</span></div>
         <p>방문 상담은 미리 전화나 카카오톡으로 시간을 정해 주시면 기다리지 않고 바로 상담하실 수 있습니다.</p>
       </div>
       <div class="loc">
@@ -715,7 +715,7 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
           <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
           <script charset="UTF-8">
           // 카카오맵 지도 퍼가기(공식 코드) — 상자 폭에 맞춰 바로 그림
-          // 숨겨진 상태에서 그리면 중심이 어긋나므로, 「찾아오시는 길」이 화면에 처음 보일 때 그림(사무실이 가운데)
+          // 숨겨진 상태에서 그리면 중심이 어긋나므로, 「오시는 길」이 화면에 처음 보일 때 그림(사무실이 가운데)
           window.__drawMap=function(){try{if(window.__mapDone)return;var box=document.getElementById('daumRoughmapContainer1795751094286').parentNode;if(!box||box.offsetParent===null||box.clientWidth<50)return;window.__mapDone=true;var w=Math.round(box.clientWidth);
           new daum.roughmap.Lander({"timestamp":"1795751094286","key":"5q87c8sazys","mapWidth":String(w),"mapHeight":String(w<560?320:400)}).render();
           // 지도가 준비되면 사무소·미아사거리역 표시를 올리고, 두 곳이 함께 보이도록 배율을 맞춤
@@ -910,7 +910,7 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
         <div class="row">
           <a class="btn white" href="apply.html">무료 진단 신청하기</a>
           <a class="btn white-line" href="tel:01077028496">전화 걸기</a>
-          <a class="btn white-line" href="#location">찾아오시는 길</a>
+          <a class="btn white-line" href="#location">오시는 길</a>
         </div>
         <dl>
           <div><dt>이메일</dt><dd>algowith@naver.com</dd></div>
@@ -1044,7 +1044,7 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
   var mob=window.matchMedia('(max-width:760px)');
   // 방문 통계에서 세부 화면을 구분하도록 화면마다 문서 제목을 바꾼다
   var HOME=document.title;
-  var NAMES={about:'대표 소개',mi:'MI 소개',location:'찾아오시는 길',fields:'업무 분야',route:'단계별 지원',process:'진행 절차',writing:'블로그',contact:'상담 문의'};
+  var NAMES={about:'대표 소개',mi:'MI 소개',location:'오시는 길',fields:'업무 분야',route:'단계별 지원',process:'진행 절차',writing:'블로그',contact:'상담 문의'};
   function show(hash,jump){
     var id=(hash||'').replace('#','');
     var target=id?document.getElementById(id):null;
