@@ -954,7 +954,9 @@ footer{font-size:16.5px}
 <!-- 구글 애널리틱스 (방문 통계) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J59RKBS5BR"></script>
 <script>
-if(location.hostname==='127.0.0.1'||location.hostname==='localhost') window['ga-disable-G-J59RKBS5BR']=true;  // 내 PC 시험은 통계 제외
+// 12/2 「내 기기」 표시: 주소 끝에 ?me=on 을 한 번 열면 그 브라우저는 통계에서 빠짐(?me=off 로 해제) · 저장소와 쿠키 두 곳에 적어 하나가 지워져도 되살림
+(function(){try{var C='ndh_me=1; max-age=315360000; path=/; SameSite=Lax',ck=/(?:^|; )ndh_me=1/.test(document.cookie),ls=localStorage.getItem('ndh_me')==='1',q=location.search.match(/[?&]me=(on|off)\b/);if(q){if(q[1]==='on'){ls=ck=true;}else{ls=ck=false;localStorage.removeItem('ndh_me');document.cookie='ndh_me=; max-age=0; path=/';}alert(q[1]==='on'?'이 브라우저는 이제 방문 통계에서 빠집니다.':'이 브라우저도 다시 방문 통계에 잡힙니다.');history.replaceState(null,'',location.pathname+location.hash);}window.NDH_ME=ls||ck;if(window.NDH_ME){localStorage.setItem('ndh_me','1');document.cookie=C;}}catch(e){}})();
+if(window.NDH_ME||location.hostname==='127.0.0.1'||location.hostname==='localhost') window['ga-disable-G-J59RKBS5BR']=true;  // 내 기기·내 PC 시험은 통계 제외
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
@@ -964,7 +966,7 @@ gtag('config', 'G-J59RKBS5BR');
 <script>
 if(!wcs_add) var wcs_add = {};
 wcs_add["wa"] = "1fddbdc3081eab0";
-if(window.wcs) { wcs_do(); }
+if(window.wcs && !window.NDH_ME) { wcs_do(); }  // 내 기기는 네이버 통계도 제외
 </script>
 <script>
 /* 11/30 품목 바로 진단: data/market.json(조달청 납품요구 집계, tools/g2b_item_stats.py) */
