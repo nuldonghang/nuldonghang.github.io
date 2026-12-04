@@ -466,6 +466,48 @@ footer{font-size:16.5px}
 .report li{grid-template-columns:11em 1fr !important}
 .report li b{white-space:nowrap}
 @media (max-width:560px){.report li{grid-template-columns:1fr !important}}
+/* 12/4 맞춤 리포트 빈 양식 미리보기(붙임7) */
+.rform{margin-top:26px}
+.rf-cap{margin:0 0 12px;font-weight:700;font-size:19px;color:#0B1D45}.rf-cap small{font-weight:600;font-size:14px;color:var(--ink-3);margin-left:6px}
+.rf-doc{max-width:760px;background:#fff;border:1px solid #D5DDE7;border-radius:6px;box-shadow:0 10px 26px rgba(11,29,69,.10);padding:0 0 10px;overflow:hidden}
+.rf-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;background:#0B1D45;color:#fff;padding:14px 22px}
+.rf-top b{font-size:18px}.rf-top span{font-size:13px;opacity:.8}
+.rf-meta{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #E3E8EF}
+.rf-meta span{display:flex;align-items:center;gap:8px;padding:10px 22px;font-size:14px;font-weight:700;color:var(--ink-3);border-right:1px solid #E3E8EF;white-space:nowrap}
+.rf-meta span:last-child{border-right:0}.rf-meta i{flex:1;height:1px;background:#C9D2DD;margin-top:12px}
+.rf-sec{padding:14px 22px 12px;border-bottom:1px dashed #DCE3EB}.rf-sec:last-child{border-bottom:0}
+.rf-sec h4{margin:0 0 4px;font-size:17px;color:#0B1D45;display:flex;align-items:center;gap:8px}
+.rf-sec h4 em{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2E7D4F;color:#fff;font-size:13px}
+.rf-sec p{margin:0 0 10px 30px;font-size:15px;color:#8A96A3;line-height:1.55}
+.rf-sec .ln{display:block;margin-left:30px;height:26px;background:repeating-linear-gradient(#fff 0 12px,#E3E8EF 12px 13px)}
+.rf-bars{margin-left:30px;display:flex;align-items:flex-end;gap:8px;height:46px;border-bottom:1px solid #C9D2DD}
+.rf-bars i{flex:1;max-width:34px;background:#E1ECE5;border-radius:3px 3px 0 0}
+.rf-cells,.rf-chk{margin-left:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.rf-cells span,.rf-chk span{border:1px solid #E3E8EF;border-radius:4px;padding:6px 10px;font-size:13.5px;font-weight:700;color:var(--ink-3);display:flex;flex-direction:column;gap:7px}
+.rf-cells i,.rf-chk i{display:block;height:9px;border-radius:3px;background:#EEF2F6}
+.rf-chk span i{position:relative;margin-left:18px}.rf-chk span i:after{content:"";position:absolute;left:-18px;top:-2px;width:11px;height:11px;border:1.5px solid #AAB6C3;border-radius:2px}
+.rf-path{margin-left:30px;display:flex;flex-wrap:wrap;gap:6px 0;align-items:center}
+.rf-path span{font-size:13.5px;font-weight:700;color:#2E7D4F;background:#F2F8F4;border:1px solid #CFE3D6;border-radius:14px;padding:4px 11px;white-space:nowrap}
+.rf-path span+span{margin-left:22px;position:relative}.rf-path span+span:after{content:"→";position:absolute;left:-17px;color:#9AA7B4;font-weight:400}
+@media (max-width:560px){.rf-top,.rf-sec{padding-left:14px;padding-right:14px}.rf-meta{grid-template-columns:1fr}.rf-meta span{border-right:0;border-bottom:1px solid #EEF1F5;padding:8px 14px}
+ .rf-sec p,.rf-sec .ln,.rf-bars,.rf-cells,.rf-chk,.rf-path{margin-left:0}.rf-sec p{font-size:14.5px}.rf-cap{font-size:17px}.rf-cap small{display:block;margin:2px 0 0}
+ .rf-cells{grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px}.rf-cells span,.rf-chk span{padding:6px 8px;font-size:13px}}
+.rf-top span{display:inline-flex;align-items:center;gap:7px}.rf-lg{height:17px;width:auto;flex:none}.rform > .picked{margin-top:0}.rf-route{margin:0 0 8px 30px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rf-route > b{font-size:13px;color:var(--ink-3);white-space:nowrap;min-width:6.5em}.rf-route .rf-path{margin-left:0}.rf-gap{margin-top:10px}@media (max-width:560px){.rf-route{margin-left:0;gap:4px 8px}.rf-route > b{flex:0 0 100%}.rf-route .rf-path span{font-size:13.5px !important}}
+/* 12/4 경로는 단추 없이 글자로만 */
+.rf-path{gap:4px 0}.rf-path span{background:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;color:#2B3A48 !important;font-weight:600 !important}
+/* 12/4 줄 끝 여백 없이 이어 쓰고, 넘칠 때는 단어(띄어쓰기) 단위로 다음 줄로 */
+.rf-path{display:block !important;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;font-size:14.5px}
+.rf-path span{display:inline !important;white-space:normal !important;margin:0 !important;position:static !important}
+.rf-path span+span:after{content:none !important}
+.rf-path span+span:before{content:" → ";white-space:pre-wrap;color:#2E7D4F;font-weight:700}
+.rf-route{display:block !important}.rf-route > b{display:block;margin-bottom:2px;color:#2E7D4F !important;font-weight:800}
+/* 12/4 PC: 「방향 예시 ①」과 경로를 한 줄에 */
+@media (min-width:561px){.rf-route{display:grid !important;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}.rf-route > b{margin:0;min-width:0}}
+/* 12/4 「이런 분께」 한 줄씩(붙임6) */
+.side .panel ul.who{font-size:16.5px !important;letter-spacing:-.02em;line-height:1.9}
+.side .panel ul.who li{white-space:nowrap}
+@media (max-width:480px){.side .panel:has(ul.who){padding-left:16px !important;padding-right:12px !important}.side .panel ul.who{font-size:clamp(13px,3.9vw,15.5px) !important;letter-spacing:-.04em;padding-left:16px !important}}
+@media (max-width:340px){.side .panel ul.who li{white-space:normal}}
 </style>
 </head>
 <body>
@@ -484,9 +526,9 @@ footer{font-size:16.5px}
 </div></nav>
 <div class="hero" data-tab="tp1">
   <div class="wrap">
-    <p class="eyebrow">공공조달 진입·성장을 위한 중소벤처기업 대상 · 무료 점검</p>
+    <p class="eyebrow">공공조달 진입·성장을 위한 무료 점검</p>
     <h1>우리 회사 품목은 공공시장에서<br><em>얼마나 팔리고 있을까요</em></h1>
-    <p class="lede">공공기관은 나라장터 종합쇼핑몰에서만 연간 30조 원이 넘는 물품을 구매합니다.<br><b>조달청 공개 데이터로 귀사 품목의 실제 거래액과 납품업체 수를 확인해 드립니다.</b></p>
+    <p class="lede">공공기관은 나라장터 종합쇼핑몰에서만 연간 30조 원이 넘는 물품을 구매합니다.<br><b>조달청 공개 데이터로 귀사 품목의 공공조달 현황과 방향을 점검해 드립니다.</b></p>
 
     <p class="stat-cap"><b>2026년 11월 한 달</b> 집계 · 나라장터 종합쇼핑몰 납품요구</p>
     <div class="stats">
@@ -520,7 +562,7 @@ footer{font-size:16.5px}
     <div class="pane on" id="tp1">
     <p class="stepno">1단계</p>
     <h2>우리 품목 바로 점검</h2>
-    <p class="sub" id="dg-sub">생산품 이름을 넣어 보세요. 공공시장 거래액과 경쟁 정도가 바로 나옵니다.</p>
+    <p class="picked" id="dg-sub">품목 이름을 넣어 보세요. <b>공공시장 거래액과 경쟁 정도</b>가 바로 나옵니다.</p>
     <div class="dg-box">
       <input id="dg-q" type="search" placeholder="예: 의자, 배전반, 울타리, 밸브, 영상감시장치" autocomplete="off" aria-label="생산품 이름">
       <ul id="dg-list" role="listbox"></ul>
@@ -532,20 +574,20 @@ footer{font-size:16.5px}
     <p class="stepno" style="margin-top:48px">2단계</p>
     <h2>우리 회사 공공조달 단계 찾기</h2>
     <p class="picked" id="p-picked">위 1단계에서 품목을 고르면 <b>그 품목 기준</b>으로 판단합니다.</p>
-    <p class="qhint">8문항 · 1분이면 끝납니다. 모르는 것은 「모름」을 고르셔도 됩니다.</p><div class="qq"><b>1. 제품은 어떻게 만드시나요?</b><label><input type="radio" name="mk" data-k="mk=own">직접 생산 (공장등록 있음)</label><label><input type="radio" name="mk" data-k="mk=ownnf">직접 생산 (공장등록 없음)</label><label><input type="radio" name="mk" data-k="mk=oem">다른 공장에 맡겨 생산 (OEM)</label><label><input type="radio" name="mk" data-k="mk=dist">유통 · 수입 판매</label><label><input type="radio" name="mk" data-k="mk=unk">기타 · 모름</label></div><div class="qq"><b>2. 나라장터 입찰참가자격 등록을 하셨나요?</b><label><input type="radio" name="reg" data-k="reg=mfg">제조로 등록함</label><label><input type="radio" name="reg" data-k="reg=sup">공급(판매)으로만 등록함</label><label><input type="radio" name="reg" data-k="reg=no">안 함</label><label><input type="radio" name="reg" data-k="reg=unk">기타 · 모름</label></div><div class="qq"><b>3. 최근 3년 동안 공공기관에 납품한 적이 있나요?</b><label><input type="radio" name="perf" data-k="perf=0">없음</label><label><input type="radio" name="perf" data-k="perf=1">1~2건</label><label><input type="radio" name="perf" data-k="perf=3">3건 이상</label><label><input type="radio" name="perf" data-k="perf=unk">모름</label></div><div class="qq"><b>4. 이미 갖고 계신 것을 모두 골라 주세요</b><span class="qg">회사 확인</span><label><input type="checkbox" data-k="h-sme">중소기업확인서</label><label><input type="checkbox" data-k="h-pri">여성 · 장애인 · 사회적기업 확인</label><label><input type="checkbox" data-k="h-ven">벤처 · 창업기업 확인</label><label><input type="checkbox" data-k="h-cetc">기타</label><span class="qg">제품 · 기술</span><label><input type="checkbox" data-k="h-dpc">직접생산확인증명서</label><label><input type="checkbox" data-k="h-test">공인 시험성적서</label><label><input type="checkbox" data-k="h-ks">KS · 단체표준 인증</label><label><input type="checkbox" data-k="h-pat">특허 (등록)</label><label><input type="checkbox" data-k="h-tech">성능인증 · NEP 등 기술인증</label><label><input type="checkbox" data-k="h-env">환경표지 · 우수재활용(GR) 인증</label><label><input type="checkbox" data-k="h-petc">기타</label><span class="qg">조달 계약 · 지정</span><label><input type="checkbox" data-k="h-mas">마스(다수공급자계약)</label><label><input type="checkbox" data-k="h-excl">우수제품 지정</label><label><input type="checkbox" data-k="h-inno">혁신제품 지정</label><label><input type="checkbox" data-k="h-qa">품질보증조달물품 지정</label><label><input type="checkbox" data-k="h-gpass">G-PASS 기업 지정</label><label><input type="checkbox" data-k="h-vn">벤처나라 지정</label><label><input type="checkbox" data-k="h-getc">기타</label></div><div class="qq"><b>5. 기업 신용평가등급이 있나요?</b><label><input type="radio" name="cr" data-k="cr=ok">B- 이상</label><label><input type="radio" name="cr" data-k="cr=low">B- 미만</label><label><input type="radio" name="cr" data-k="cr=none">받아 본 적 없음</label><label><input type="radio" name="cr" data-k="cr=unk">모름</label></div><div class="qq"><b>6. 종합쇼핑몰(마스)에 같은 종류 제품이 올라와 있나요?</b><label><input type="radio" name="ms" data-k="ms=same">같은 재질 · 규격 제품이 있음</label><label><input type="radio" name="ms" data-k="ms=diff">재질 · 규격이 다른 제품만 있음</label><label><input type="radio" name="ms" data-k="ms=none">없음</label><label><input type="radio" name="ms" data-k="ms=unk">모름</label><small class="qq-s">마스는 구매공고가 있는 품목에만 등록할 수 있어, 결과가 크게 달라집니다.</small></div><div class="qq"><b>7. 공공조달 시장에서 무엇을 하고 싶으신가요?</b><label><input type="radio" name="goal" data-k="goal=first">처음으로 공공기관에 납품</label><label><input type="radio" name="goal" data-k="goal=mas">마스 등록 (종합쇼핑몰 입점)</label><label><input type="radio" name="goal" data-k="goal=mas2">2단계 경쟁입찰</label><label><input type="radio" name="goal" data-k="goal=excl">우수제품 지정</label><label><input type="radio" name="goal" data-k="goal=inno">혁신제품 지정</label><label><input type="radio" name="goal" data-k="goal=vn">벤처나라 등록</label><label><input type="radio" name="goal" data-k="goal=qa">품질보증조달물품 지정</label><label><input type="radio" name="goal" data-k="goal=gpass">G-PASS 기업 지정 (해외조달)</label><label><input type="radio" name="goal" data-k="goal=bid">입찰 · 수의계약 수주</label><label><input type="radio" name="goal" data-k="goal=idle">계약은 있는데 주문이 없음</label><label><input type="radio" name="goal" data-k="goal=mgmt">계약이행 · 관리</label><label><input type="radio" name="goal" data-k="goal=etc">기타 · 아직 정하지 않음</label></div><div class="qq"><b>8. 언제까지 결과를 보고 싶으신가요?</b><label><input type="radio" name="when" data-k="when=3">3개월 안</label><label><input type="radio" name="when" data-k="when=6">6개월 안</label><label><input type="radio" name="when" data-k="when=12">1년 안</label><label><input type="radio" name="when" data-k="when=free">정하지 않음</label></div><button type="button" class="btn" data-run="1">결과 보기</button>
+    <p class="qhint">1분이면 끝납니다. 모르는 것은 「모름」을 고르셔도 됩니다.</p><div class="qq"><b>1. 제품은 어떻게 만드시나요?</b><label><input type="radio" name="mk" data-k="mk=own">직접 생산 (공장등록 있음)</label><label><input type="radio" name="mk" data-k="mk=ownnf">직접 생산 (공장등록 없음)</label><label><input type="radio" name="mk" data-k="mk=oem">다른 공장에 맡겨 생산 (OEM)</label><label><input type="radio" name="mk" data-k="mk=dist">유통 · 수입 판매</label><label><input type="radio" name="mk" data-k="mk=unk">기타 · 모름</label></div><div class="qq"><b>2. 나라장터 입찰참가자격 등록을 하셨나요?</b><label><input type="radio" name="reg" data-k="reg=mfg">제조로 등록함</label><label><input type="radio" name="reg" data-k="reg=sup">공급(판매)으로만 등록함</label><label><input type="radio" name="reg" data-k="reg=no">안 함</label><label><input type="radio" name="reg" data-k="reg=unk">기타 · 모름</label></div><div class="qq"><b>3. 최근 3년 동안 공공기관에 납품한 적이 있나요?</b><label><input type="radio" name="perf" data-k="perf=0">없음</label><label><input type="radio" name="perf" data-k="perf=1">1~2건</label><label><input type="radio" name="perf" data-k="perf=3">3건 이상</label><label><input type="radio" name="perf" data-k="perf=unk">모름</label></div><div class="qq"><b>4. 이미 갖고 계신 것을 모두 골라 주세요</b><span class="qg">회사 확인</span><label><input type="checkbox" data-k="h-sme">중소기업확인서</label><label><input type="checkbox" data-k="h-pri">여성 · 장애인 · 사회적기업 확인</label><label><input type="checkbox" data-k="h-ven">벤처 · 창업기업 확인</label><label><input type="checkbox" data-k="h-cetc">기타</label><span class="qg">제품 · 기술</span><label><input type="checkbox" data-k="h-dpc">직접생산확인증명서</label><label><input type="checkbox" data-k="h-test">공인 시험성적서</label><label><input type="checkbox" data-k="h-ks">KS · 단체표준 인증</label><label><input type="checkbox" data-k="h-pat">특허 (등록)</label><label><input type="checkbox" data-k="h-petc">기타</label><span class="qg">조달 계약 · 지정</span><label><input type="checkbox" data-k="h-mas">마스(다수공급자계약)</label><label><input type="checkbox" data-k="h-excl">우수제품 지정</label><label><input type="checkbox" data-k="h-inno">혁신제품 지정</label><label><input type="checkbox" data-k="h-vn">벤처나라 지정</label><label><input type="checkbox" data-k="h-getc">기타</label></div><div class="qq"><b>5. 기업 신용평가등급이 있나요?</b><label><input type="radio" name="cr" data-k="cr=ok">B- 이상</label><label><input type="radio" name="cr" data-k="cr=low">B- 미만</label><label><input type="radio" name="cr" data-k="cr=none">받아 본 적 없음</label><label><input type="radio" name="cr" data-k="cr=unk">모름</label></div><div class="qq"><b>6. 종합쇼핑몰(마스)에 같은 종류 제품이 올라와 있나요?</b><label><input type="radio" name="ms" data-k="ms=same">같은 재질 · 규격 제품이 있음</label><label><input type="radio" name="ms" data-k="ms=diff">재질 · 규격이 다른 제품만 있음</label><label><input type="radio" name="ms" data-k="ms=none">없음</label><label><input type="radio" name="ms" data-k="ms=unk">모름</label><small class="qq-s">마스는 구매공고가 있는 품목에만 등록할 수 있어, 결과가 크게 달라집니다.</small></div><div class="qq"><b>7. 공공조달 시장에서 무엇을 하고 싶으신가요?</b><label><input type="radio" name="goal" data-k="goal=first">처음으로 공공기관에 납품</label><label><input type="radio" name="goal" data-k="goal=mas">마스 등록 (종합쇼핑몰 입점)</label><label><input type="radio" name="goal" data-k="goal=mas2">2단계 경쟁입찰</label><label><input type="radio" name="goal" data-k="goal=excl">우수제품 지정</label><label><input type="radio" name="goal" data-k="goal=inno">혁신제품 지정</label><label><input type="radio" name="goal" data-k="goal=vn">벤처나라 등록</label><label><input type="radio" name="goal" data-k="goal=qa">품질보증조달물품 지정</label><label><input type="radio" name="goal" data-k="goal=gpass">G-PASS 기업 지정 (해외조달)</label><label><input type="radio" name="goal" data-k="goal=bid">입찰 · 수의계약 수주</label><label><input type="radio" name="goal" data-k="goal=idle">계약은 있는데 주문이 없음</label><label><input type="radio" name="goal" data-k="goal=mgmt">계약이행 · 관리</label><label><input type="radio" name="goal" data-k="goal=etc">기타 · 아직 정하지 않음</label></div><div class="qq"><b>8. 언제까지 결과를 보고 싶으신가요?</b><label><input type="radio" name="when" data-k="when=3">3개월 안</label><label><input type="radio" name="when" data-k="when=6">6개월 안</label><label><input type="radio" name="when" data-k="when=12">1년 안</label><label><input type="radio" name="when" data-k="when=free">정하지 않음</label></div><button type="button" class="btn" data-run="1">결과 보기</button>
     <div class="dres" id="r1" hidden></div>
     </div>
     <div class="pane" id="tp2">
       <p class="stepno">1단계</p>
       <h2>우리 회사 확인·인증 점검</h2>
-      <p class="qhint">8문항 · 1분이면 끝납니다. 해당이 없거나 모르면 「기타 · 모름」을 고르셔도 됩니다.</p><div class="qq"><b>1. 사업자 형태는 무엇인가요?</b><label><input type="radio" name="bfm" data-k="bfm=corp">법인</label><label><input type="radio" name="bfm" data-k="bfm=ind">개인사업자</label><label><input type="radio" name="bfm" data-k="bfm=pre">사업자등록 전</label><label><input type="radio" name="bfm" data-k="bfm=unk">기타 · 모름</label></div><div class="qq"><b>2. 사업을 시작한 지 얼마나 되었나요?</b><label><input type="radio" name="bage" data-k="bage=y3">3년 미만</label><label><input type="radio" name="bage" data-k="bage=y7">3~7년</label><label><input type="radio" name="bage" data-k="bage=old">7년 이상</label><label><input type="radio" name="bage" data-k="bage=unk">기타 · 모름</label></div><div class="qq"><b>3. 대표자 · 회사에 해당하는 것을 골라 주세요</b><label><input type="checkbox" data-k="o-fem">여성 대표 (지분 · 경영)</label><label><input type="checkbox" data-k="o-dis">장애인 대표</label><label><input type="checkbox" data-k="o-soc">취약계층 고용 · 사회서비스 제공</label><label><input type="checkbox" data-k="o-etc">해당 없음 · 기타</label></div><div class="qq"><b>4. 업종은 무엇인가요?</b><label><input type="radio" name="bind" data-k="bind=mfg">제조</label><label><input type="radio" name="bind" data-k="bind=con">건설</label><label><input type="radio" name="bind" data-k="bind=food">식품</label><label><input type="radio" name="bind" data-k="bind=med">의료기기 · 바이오</label><label><input type="radio" name="bind" data-k="bind=sw">소프트웨어 · 서비스</label><label><input type="radio" name="bind" data-k="bind=dist">유통 · 도소매</label><label><input type="radio" name="bind" data-k="bind=unk">기타 · 모름</label></div><div class="qq"><b>5. 이미 갖고 계신 것을 모두 골라 주세요</b><span class="qg">기업 확인</span><label><input type="checkbox" data-k="e-sme">중소기업확인서</label><label><input type="checkbox" data-k="e-fem">여성기업 확인</label><label><input type="checkbox" data-k="e-dis">장애인기업 확인</label><label><input type="checkbox" data-k="e-soc">사회적기업 인증</label><label><input type="checkbox" data-k="e-ven">벤처기업 확인</label><label><input type="checkbox" data-k="e-inno">이노비즈 · 메인비즈</label><label><input type="checkbox" data-k="e-cetc">기타</label><span class="qg">기술 · 품질</span><label><input type="checkbox" data-k="e-rnd">기업부설연구소 · 연구전담부서</label><label><input type="checkbox" data-k="e-pat">특허 (등록)</label><label><input type="checkbox" data-k="e-tech">성능인증 · NEP</label><label><input type="checkbox" data-k="e-iso">ISO · KS 품질 인증</label><label><input type="checkbox" data-k="e-tetc">기타</label><span class="qg">사업장 · 인허가</span><label><input type="checkbox" data-k="e-fac">공장등록</label><label><input type="checkbox" data-k="e-dpc">직접생산확인</label><label><input type="checkbox" data-k="e-permit">업종 인허가 · 등록</label><label><input type="checkbox" data-k="e-setc">기타</label></div><div class="qq"><b>6. 인증을 받으려는 제품 · 기술이 있나요?</b><label><input type="radio" name="bprod" data-k="bprod=done">개발 완료 · 판매 중</label><label><input type="radio" name="bprod" data-k="bprod=dev">개발 중</label><label><input type="radio" name="bprod" data-k="bprod=none">없음</label><label><input type="radio" name="bprod" data-k="bprod=unk">기타 · 모름</label></div><div class="qq"><b>7. 무엇을 하고 싶으신가요?</b><label><input type="radio" name="bgoal" data-k="bgoal=pri">공공구매 우대 (여성 · 장애인 · 사회적기업 확인)</label><label><input type="radio" name="bgoal" data-k="bgoal=sole">수의계약 대상 되기</label><label><input type="radio" name="bgoal" data-k="bgoal=ven">벤처 · 이노비즈 등 기업 인증</label><label><input type="radio" name="bgoal" data-k="bgoal=tech">성능인증 · NEP 등 기술 인증</label><label><input type="radio" name="bgoal" data-k="bgoal=rnd">기업부설연구소 인정</label><label><input type="radio" name="bgoal" data-k="bgoal=fac">공장등록 · 직접생산확인</label><label><input type="radio" name="bgoal" data-k="bgoal=permit">업종 인허가 · 등록</label><label><input type="radio" name="bgoal" data-k="bgoal=score">입찰 가점 · 신인도</label><label><input type="radio" name="bgoal" data-k="bgoal=etc">기타 · 아직 정하지 않음</label></div><div class="qq"><b>8. 언제까지 결과를 보고 싶으신가요?</b><label><input type="radio" name="bwhen" data-k="bwhen=3">3개월 안</label><label><input type="radio" name="bwhen" data-k="bwhen=6">6개월 안</label><label><input type="radio" name="bwhen" data-k="bwhen=12">1년 안</label><label><input type="radio" name="bwhen" data-k="bwhen=free">정하지 않음</label></div>
+      <p class="qhint">1분이면 끝납니다. 해당이 없거나 모르면 「기타 · 모름」을 고르셔도 됩니다.</p><div class="qq"><b>1. 사업자 형태는 무엇인가요?</b><label><input type="radio" name="bfm" data-k="bfm=corp">법인</label><label><input type="radio" name="bfm" data-k="bfm=ind">개인사업자</label><label><input type="radio" name="bfm" data-k="bfm=pre">사업자등록 전</label><label><input type="radio" name="bfm" data-k="bfm=unk">기타 · 모름</label></div><div class="qq"><b>2. 사업을 시작한 지 얼마나 되었나요?</b><label><input type="radio" name="bage" data-k="bage=y3">3년 미만</label><label><input type="radio" name="bage" data-k="bage=y7">3~7년</label><label><input type="radio" name="bage" data-k="bage=old">7년 이상</label><label><input type="radio" name="bage" data-k="bage=unk">기타 · 모름</label></div><div class="qq"><b>3. 대표자 · 회사에 해당하는 것을 골라 주세요</b><label><input type="checkbox" data-k="o-fem">여성 대표 (지분 · 경영)</label><label><input type="checkbox" data-k="o-dis">장애인 대표</label><label><input type="checkbox" data-k="o-soc">취약계층 고용 · 사회서비스 제공</label><label><input type="checkbox" data-k="o-etc">해당 없음 · 기타</label></div><div class="qq"><b>4. 업종은 무엇인가요?</b><label><input type="radio" name="bind" data-k="bind=mfg">제조</label><label><input type="radio" name="bind" data-k="bind=con">건설</label><label><input type="radio" name="bind" data-k="bind=food">식품</label><label><input type="radio" name="bind" data-k="bind=med">의료기기 · 바이오</label><label><input type="radio" name="bind" data-k="bind=sw">소프트웨어 · 서비스</label><label><input type="radio" name="bind" data-k="bind=dist">유통 · 도소매</label><label><input type="radio" name="bind" data-k="bind=unk">기타 · 모름</label></div><div class="qq"><b>5. 이미 갖고 계신 것을 모두 골라 주세요</b><span class="qg">기업 확인</span><label><input type="checkbox" data-k="e-sme">중소기업확인서</label><label><input type="checkbox" data-k="e-fem">여성기업 확인</label><label><input type="checkbox" data-k="e-dis">장애인기업 확인</label><label><input type="checkbox" data-k="e-soc">사회적기업 인증</label><label><input type="checkbox" data-k="e-ven">벤처기업 확인</label><label><input type="checkbox" data-k="e-inno">이노비즈 · 메인비즈</label><label><input type="checkbox" data-k="e-cetc">기타</label><span class="qg">기술 · 품질</span><label><input type="checkbox" data-k="e-rnd">기업부설연구소 · 연구전담부서</label><label><input type="checkbox" data-k="e-pat">특허 (등록)</label><label><input type="checkbox" data-k="e-tech">성능인증 · NEP</label><label><input type="checkbox" data-k="e-iso">ISO · KS 품질 인증</label><label><input type="checkbox" data-k="e-tetc">기타</label><span class="qg">사업장 · 인허가</span><label><input type="checkbox" data-k="e-fac">공장등록</label><label><input type="checkbox" data-k="e-dpc">직접생산확인</label><label><input type="checkbox" data-k="e-permit">업종 인허가 · 등록</label><label><input type="checkbox" data-k="e-setc">기타</label></div><div class="qq"><b>6. 인증을 받으려는 제품 · 기술이 있나요?</b><label><input type="radio" name="bprod" data-k="bprod=done">개발 완료 · 판매 중</label><label><input type="radio" name="bprod" data-k="bprod=dev">개발 중</label><label><input type="radio" name="bprod" data-k="bprod=none">없음</label><label><input type="radio" name="bprod" data-k="bprod=unk">기타 · 모름</label></div><div class="qq"><b>7. 무엇을 하고 싶으신가요?</b><label><input type="radio" name="bgoal" data-k="bgoal=pri">공공구매 우대 (여성 · 장애인 · 사회적기업 확인)</label><label><input type="radio" name="bgoal" data-k="bgoal=sole">수의계약 대상 되기</label><label><input type="radio" name="bgoal" data-k="bgoal=ven">벤처 · 이노비즈 등 기업 인증</label><label><input type="radio" name="bgoal" data-k="bgoal=tech">성능인증 · NEP 등 기술 인증</label><label><input type="radio" name="bgoal" data-k="bgoal=rnd">기업부설연구소 인정</label><label><input type="radio" name="bgoal" data-k="bgoal=fac">공장등록 · 직접생산확인</label><label><input type="radio" name="bgoal" data-k="bgoal=permit">업종 인허가 · 등록</label><label><input type="radio" name="bgoal" data-k="bgoal=score">입찰 가점 · 신인도</label><label><input type="radio" name="bgoal" data-k="bgoal=etc">기타 · 아직 정하지 않음</label></div><div class="qq"><b>8. 언제까지 결과를 보고 싶으신가요?</b><label><input type="radio" name="bwhen" data-k="bwhen=3">3개월 안</label><label><input type="radio" name="bwhen" data-k="bwhen=6">6개월 안</label><label><input type="radio" name="bwhen" data-k="bwhen=12">1년 안</label><label><input type="radio" name="bwhen" data-k="bwhen=free">정하지 않음</label></div>
       <button type="button" class="btn" data-run="2">결과 보기</button>
       <div class="dres" id="r2" hidden></div>
     </div>
     <div class="pane" id="tp3">
       <p class="stepno">1단계</p>
       <h2>맞는 법인 형태 찾기</h2>
-      <p class="qhint">8문항 · 1분이면 끝납니다. 해당이 없거나 모르면 「기타 · 모름」을 고르셔도 됩니다.</p><div class="qq"><b>1. 단체는 무엇이 중심인가요?</b><label><input type="radio" name="ncore" data-k="ncore=people">회원 (사람) 중심</label><label><input type="radio" name="ncore" data-k="ncore=money">재산 (기금) 중심</label><label><input type="radio" name="ncore" data-k="ncore=coop">조합원의 공동 사업</label><label><input type="radio" name="ncore" data-k="ncore=unk">기타 · 아직 모름</label></div><div class="qq"><b>2. 지금 단체는 어떤 상태인가요?</b><label><input type="radio" name="nstg" data-k="nstg=idea">구상 중</label><label><input type="radio" name="nstg" data-k="nstg=informal">임의단체로 활동 중</label><label><input type="radio" name="nstg" data-k="nstg=npo">비영리민간단체 등록됨</label><label><input type="radio" name="nstg" data-k="nstg=corp">이미 법인이 있음</label><label><input type="radio" name="nstg" data-k="nstg=unk">기타 · 모름</label></div><div class="qq"><b>3. 함께 준비하는 사람은 몇 명인가요?</b><label><input type="radio" name="nppl" data-k="nppl=solo">혼자</label><label><input type="radio" name="nppl" data-k="nppl=p2">2~4명</label><label><input type="radio" name="nppl" data-k="nppl=p5">5명 이상</label><label><input type="radio" name="nppl" data-k="nppl=unk">기타 · 모름</label></div><div class="qq"><b>4. 기본재산 (출연할 돈 · 재산)이 있나요?</b><label><input type="radio" name="nasset" data-k="nasset=ready">마련됨</label><label><input type="radio" name="nasset" data-k="nasset=doing">마련 중</label><label><input type="radio" name="nasset" data-k="nasset=none">없음</label><label><input type="radio" name="nasset" data-k="nasset=unk">기타 · 모름</label></div><div class="qq"><b>5. 주된 활동 분야는 무엇인가요?</b><label><input type="radio" name="nfld" data-k="nfld=wel">복지 · 돌봄</label><label><input type="radio" name="nfld" data-k="nfld=edu">교육 · 장학</label><label><input type="radio" name="nfld" data-k="nfld=cul">문화 · 예술 · 체육</label><label><input type="radio" name="nfld" data-k="nfld=env">환경</label><label><input type="radio" name="nfld" data-k="nfld=com">지역 · 공동체</label><label><input type="radio" name="nfld" data-k="nfld=unk">기타 · 모름</label></div><div class="qq"><b>6. 활동 범위는 어디까지인가요?</b><label><input type="radio" name="narea" data-k="narea=one">한 시 · 도 안</label><label><input type="radio" name="narea" data-k="narea=wide">여러 시 · 도 · 전국</label><label><input type="radio" name="narea" data-k="narea=unk">기타 · 모름</label></div><div class="qq"><b>7. 무엇을 하고 싶으신가요?</b><label><input type="radio" name="ngoal" data-k="ngoal=setup">법인 설립 (허가 · 등기)</label><label><input type="radio" name="ngoal" data-k="ngoal=npo">비영리민간단체 등록</label><label><input type="radio" name="ngoal" data-k="ngoal=social">사회적협동조합 · 사회적기업</label><label><input type="radio" name="ngoal" data-k="ngoal=donate">기부금단체 지정 (영수증 발급)</label><label><input type="radio" name="ngoal" data-k="ngoal=subsidy">보조금 · 공모사업 참여</label><label><input type="radio" name="ngoal" data-k="ngoal=revenue">수익사업 운영</label><label><input type="radio" name="ngoal" data-k="ngoal=ops">정관 변경 · 임원 변경 등 운영</label><label><input type="radio" name="ngoal" data-k="ngoal=etc">기타 · 아직 정하지 않음</label></div><div class="qq"><b>8. 언제까지 결과를 보고 싶으신가요?</b><label><input type="radio" name="nwhen" data-k="nwhen=3">3개월 안</label><label><input type="radio" name="nwhen" data-k="nwhen=6">6개월 안</label><label><input type="radio" name="nwhen" data-k="nwhen=12">1년 안</label><label><input type="radio" name="nwhen" data-k="nwhen=free">정하지 않음</label></div>
+      <p class="qhint">1분이면 끝납니다. 해당이 없거나 모르면 「기타 · 모름」을 고르셔도 됩니다.</p><div class="qq"><b>1. 단체는 무엇이 중심인가요?</b><label><input type="radio" name="ncore" data-k="ncore=people">회원 (사람) 중심</label><label><input type="radio" name="ncore" data-k="ncore=money">재산 (기금) 중심</label><label><input type="radio" name="ncore" data-k="ncore=coop">조합원의 공동 사업</label><label><input type="radio" name="ncore" data-k="ncore=unk">기타 · 아직 모름</label></div><div class="qq"><b>2. 지금 단체는 어떤 상태인가요?</b><label><input type="radio" name="nstg" data-k="nstg=idea">구상 중</label><label><input type="radio" name="nstg" data-k="nstg=informal">임의단체로 활동 중</label><label><input type="radio" name="nstg" data-k="nstg=npo">비영리민간단체 등록됨</label><label><input type="radio" name="nstg" data-k="nstg=corp">이미 법인이 있음</label><label><input type="radio" name="nstg" data-k="nstg=unk">기타 · 모름</label></div><div class="qq"><b>3. 함께 준비하는 사람은 몇 명인가요?</b><label><input type="radio" name="nppl" data-k="nppl=solo">혼자</label><label><input type="radio" name="nppl" data-k="nppl=p2">2~4명</label><label><input type="radio" name="nppl" data-k="nppl=p5">5명 이상</label><label><input type="radio" name="nppl" data-k="nppl=unk">기타 · 모름</label></div><div class="qq"><b>4. 기본재산 (출연할 돈 · 재산)이 있나요?</b><label><input type="radio" name="nasset" data-k="nasset=ready">마련됨</label><label><input type="radio" name="nasset" data-k="nasset=doing">마련 중</label><label><input type="radio" name="nasset" data-k="nasset=none">없음</label><label><input type="radio" name="nasset" data-k="nasset=unk">기타 · 모름</label></div><div class="qq"><b>5. 주된 활동 분야는 무엇인가요?</b><label><input type="radio" name="nfld" data-k="nfld=wel">복지 · 돌봄</label><label><input type="radio" name="nfld" data-k="nfld=edu">교육 · 장학</label><label><input type="radio" name="nfld" data-k="nfld=cul">문화 · 예술 · 체육</label><label><input type="radio" name="nfld" data-k="nfld=env">환경</label><label><input type="radio" name="nfld" data-k="nfld=com">지역 · 공동체</label><label><input type="radio" name="nfld" data-k="nfld=unk">기타 · 모름</label></div><div class="qq"><b>6. 활동 범위는 어디까지인가요?</b><label><input type="radio" name="narea" data-k="narea=one">한 시 · 도 안</label><label><input type="radio" name="narea" data-k="narea=wide">여러 시 · 도 · 전국</label><label><input type="radio" name="narea" data-k="narea=unk">기타 · 모름</label></div><div class="qq"><b>7. 무엇을 하고 싶으신가요?</b><label><input type="radio" name="ngoal" data-k="ngoal=setup">법인 설립 (허가 · 등기)</label><label><input type="radio" name="ngoal" data-k="ngoal=npo">비영리민간단체 등록</label><label><input type="radio" name="ngoal" data-k="ngoal=social">사회적협동조합 · 사회적기업</label><label><input type="radio" name="ngoal" data-k="ngoal=donate">기부금단체 지정 (영수증 발급)</label><label><input type="radio" name="ngoal" data-k="ngoal=subsidy">보조금 · 공모사업 참여</label><label><input type="radio" name="ngoal" data-k="ngoal=revenue">수익사업 운영</label><label><input type="radio" name="ngoal" data-k="ngoal=ops">정관 변경 · 임원 변경 등 운영</label><label><input type="radio" name="ngoal" data-k="ngoal=etc">기타 · 아직 정하지 않음</label></div><div class="qq"><b>8. 언제까지 결과를 보고 싶으신가요?</b><label><input type="radio" name="nwhen" data-k="nwhen=3">3개월 안</label><label><input type="radio" name="nwhen" data-k="nwhen=6">6개월 안</label><label><input type="radio" name="nwhen" data-k="nwhen=12">1년 안</label><label><input type="radio" name="nwhen" data-k="nwhen=free">정하지 않음</label></div>
       <button type="button" class="btn" data-run="3">결과 보기</button>
       <div class="dres" id="r3" hidden></div>
     </div>
@@ -555,41 +597,57 @@ footer{font-size:16.5px}
 <section class="alt" data-tab="tp1">
   <div class="wrap">
     <h2>점검부터 리포트까지, 이렇게 진행합니다</h2>
-    <p class="sub">점검·상담·리포트는 무료입니다. 리포트를 받아 보신 뒤 대행을 맡길지 정하시면 됩니다.</p>
+    <p class="picked">점검·상담·리포트는 <b>무료</b>입니다. 리포트를 받아 보신 뒤 대행을 맡길지 정하시면 됩니다.</p>
     <ol class="flow"><li><span class="tag">지금 바로</span><h3>1분 점검</h3><p>위에서 품목과 회사 상황을 고르면 시장 규모와 살펴볼 항목 수를 바로 알 수 있습니다.</p></li><li><span class="tag">1분</span><h3>신청</h3><p>점검 내용과 연락처를 카카오톡·톡톡·문자·메일 등으로 보내 주세요.</p></li><li><span class="tag">1~2 영업일 안</span><h3>전화 상담</h3><p>대표 행정사가 직접 전화드려 직접생산·인증·실적 등 진입 조건을 함께 확인합니다.</p></li><li><span class="tag">상담 후 2 영업일</span><h3>맞춤 리포트 (PDF)</h3><p>상담 내용과 조달청 데이터·법령 요건을 A4 2~4쪽으로 정리해 메일로 보내 드립니다.</p></li></ol>
-    <div class="report">
-      <h3>맞춤 리포트에 담기는 내용</h3>
-      <ul>
-        <li><b>시장 규모</b><span>최근 12개월 공공 거래액과 달별 흐름, 계약방법별(MAS·단가계약·입찰) 비중</span></li>
-        <li><b>경쟁 구조</b><span>납품업체 수, 상위 업체 점유율, 중소기업 납품 비중</span></li>
-        <li><b>주요 고객</b><span>구매 비중이 큰 수요기관 유형과 지역</span></li>
-        <li><b>진입 경로</b><span>귀사 상황에 맞는 경로(입찰참가자격등록 → 직접생산확인 → MAS 등)와 예상 소요 기간</span></li>
-        <li><b>준비 서류</b><span>지금 갖춘 것과 더 필요한 것 체크리스트</span></li>
-      </ul>
+    <div class="rform">
+      <p class="picked">무료 <b>맞춤 리포트</b>는 이런 양식으로 보내드립니다.</p>
+      <div class="rf-doc">
+        <div class="rf-top"><b>공공조달 맞춤 리포트</b><span><svg class="rf-lg" viewBox="90 191 420 228" aria-hidden="true"><g transform="translate(300,300) scale(0.98) translate(-513,-327)"><path d="M 459.4,420 L 576.2,285 Q 587.4,270 598.6,285 L 710.6,420 Z" fill="#5BBCC8"/><path d="M 315.4,420 L 432.2,243 Q 446.6,222 461.0,243 L 568,420 Z" fill="#6CC08A"/><path d="M 341.0,432 Q 512.2,400 683.4,432 Q 512.2,414 341.0,432 Z" fill="#fff"/></g></svg>늘동행 행정사사무소</span></div>
+        <div class="rf-meta"><span>회사명<i></i></span><span>품목<i></i></span><span>신청일<i></i></span></div>
+        <div class="rf-sec"><h4><em>1</em>시장 규모</h4><p>최근 12개월 공공 거래액 · 달별 흐름 · 계약방법별(마스 · 단가계약 · 입찰) 비중</p><div class="rf-bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:60%"></i><i style="height:90%"></i></div></div>
+        <div class="rf-sec"><h4><em>2</em>경쟁 구조</h4><p>납품업체 수 · 상위 업체 점유율 · 중소기업 납품 비중</p><div class="rf-cells"><span>납품업체<i></i></span><span>상위 3사<i></i></span><span>중소기업<i></i></span></div></div>
+        <div class="rf-sec"><h4><em>3</em>주요 고객</h4><p>구매 비중이 큰 수요기관 유형과 지역</p><i class="ln"></i></div>
+        <div class="rf-sec"><h4><em>4</em>진입 경로</h4><p>귀사의 여건에 맞는 방향과 절차 · 소요기간 · 사례</p><div class="rf-route"><b>방향 예시 ①</b><div class="rf-path"><span>입찰참가자격등록</span><span>직접생산확인</span><span>마스 구매공고 확인</span><span>서류심사 · 가격협상</span><span>마스 등록</span></div></div><div class="rf-route"><b>방향 예시 ②</b><div class="rf-path"><span>시험성적서 · 특허</span><span>지정 신청</span><span>기술 · 품질 심사</span><span>우수제품 · 혁신제품 지정</span><span>수의계약 가능</span></div></div><div class="rf-route"><b>방향 예시 ③</b><div class="rf-path"><span>요건 점검</span><span>확인 신청 · 심사</span><span>여성 · 장애인 · 사회적기업 확인서</span><span>우선구매 · 수의계약</span></div></div><div class="rf-cells rf-gap"><span>소요기간<i></i></span><span>비슷한 사례<i></i></span></div></div>
+        <div class="rf-sec"><h4><em>5</em>준비 서류</h4><p>지금 갖춘 것과 더 필요한 것</p><div class="rf-chk"><span>갖춘 것<i></i><i></i></span><span>더 필요한 것<i></i><i></i></span></div></div>
+      </div>
     </div>
   </div>
 </section>
 <section class="alt" data-tab="tp2" hidden>
   <div class="wrap">
     <h2>점검부터 리포트까지, 이렇게 진행합니다</h2>
-    <p class="sub">점검·상담·리포트는 무료입니다. 리포트를 받아 보신 뒤 대행을 맡길지 정하시면 됩니다.</p>
+    <p class="picked">점검·상담·리포트는 <b>무료</b>입니다. 리포트를 받아 보신 뒤 대행을 맡길지 정하시면 됩니다.</p>
     <ol class="flow"><li><span class="tag">지금 바로</span><h3>1분 점검</h3><p>위에서 목표와 회사 상황을 고르면 살펴볼 항목 수를 바로 알 수 있습니다.</p></li><li><span class="tag">1분</span><h3>신청</h3><p>점검 내용과 연락처를 카카오톡·톡톡·문자·메일 등으로 보내 주세요.</p></li><li><span class="tag">1~2 영업일 안</span><h3>전화 상담</h3><p>대표 행정사가 직접 전화드려 지분·업력·매출·고용·공장 등 요건을 함께 확인합니다.</p></li><li><span class="tag">상담 후 2 영업일</span><h3>맞춤 리포트 (PDF)</h3><p>받을 수 있는 확인·인증과 우선순위·준비 서류을 A4 2~4쪽으로 정리해 메일로 보내 드립니다.</p></li></ol>
-    <div class="report">
-      <h3>맞춤 리포트에 담기는 내용</h3>
-      <ul><li><b>받을 수 있는 확인·인증</b><span>귀사에 해당하는 것과 근거 법령</span></li><li><b>요건 점검표</b><span>요건별로 지금 충족하는 것과 부족한 것</span></li><li><b>준비 서류</b><span>회사가 준비할 것과 행정사가 작성할 것</span></li><li><b>신청 기관·처리 기간</b><span>어디에 신청하고 대략 얼마나 걸리는지</span></li><li><b>받은 뒤 쓰는 법</b><span>공공기관 우선구매·수의계약·가점 등으로 이어지는 길</span></li></ul>
-      
+    <div class="rform">
+      <p class="picked">무료 <b>맞춤 리포트</b>는 이런 양식으로 보내드립니다.</p>
+      <div class="rf-doc">
+        <div class="rf-top"><b>확인 · 인증 맞춤 리포트</b><span><svg class="rf-lg" viewBox="90 191 420 228" aria-hidden="true"><g transform="translate(300,300) scale(0.98) translate(-513,-327)"><path d="M 459.4,420 L 576.2,285 Q 587.4,270 598.6,285 L 710.6,420 Z" fill="#5BBCC8"/><path d="M 315.4,420 L 432.2,243 Q 446.6,222 461.0,243 L 568,420 Z" fill="#6CC08A"/><path d="M 341.0,432 Q 512.2,400 683.4,432 Q 512.2,414 341.0,432 Z" fill="#fff"/></g></svg>늘동행 행정사사무소</span></div>
+        <div class="rf-meta"><span>회사명<i></i></span><span>업종<i></i></span><span>신청일<i></i></span></div>
+        <div class="rf-sec"><h4><em>1</em>받을 수 있는 확인 · 인증</h4><p>귀사에 해당하는 것과 근거 법령</p><i class="ln"></i></div>
+        <div class="rf-sec"><h4><em>2</em>요건 점검표</h4><p>요건별로 지금 충족하는 것과 부족한 것</p><div class="rf-cells"><span>요건<i></i></span><span>충족<i></i></span><span>부족<i></i></span></div></div>
+        <div class="rf-sec"><h4><em>3</em>준비 서류</h4><p>회사가 준비할 것과 행정사가 작성할 것</p><div class="rf-chk"><span>회사 준비<i></i><i></i></span><span>행정사 작성<i></i><i></i></span></div></div>
+        <div class="rf-sec"><h4><em>4</em>신청 기관 · 처리 기간</h4><p>어디에 신청하고 대략 얼마나 걸리는지</p><div class="rf-path"><span>신청</span><span>심사</span><span>확인서 발급</span></div></div>
+        <div class="rf-sec"><h4><em>5</em>받은 뒤 쓰는 법</h4><p>공공기관 우선구매 · 수의계약 · 가점 등으로 이어지는 길</p><i class="ln"></i></div>
+      </div>
     </div>
   </div>
 </section>
 <section class="alt" data-tab="tp3" hidden>
   <div class="wrap">
     <h2>점검부터 리포트까지, 이렇게 진행합니다</h2>
-    <p class="sub">점검·상담·리포트는 무료입니다. 리포트를 받아 보신 뒤 대행을 맡길지 정하시면 됩니다.</p>
+    <p class="picked">점검·상담·리포트는 <b>무료</b>입니다. 리포트를 받아 보신 뒤 대행을 맡길지 정하시면 됩니다.</p>
     <ol class="flow"><li><span class="tag">지금 바로</span><h3>1분 점검</h3><p>위에서 단체의 모습을 고르면 살펴볼 항목 수를 바로 알 수 있습니다.</p></li><li><span class="tag">1분</span><h3>신청</h3><p>점검 내용과 연락처를 카카오톡·톡톡·문자·메일 등으로 보내 주세요.</p></li><li><span class="tag">1~2 영업일 안</span><h3>전화 상담</h3><p>대표 행정사가 직접 전화드려 목적사업·회원·재산·주무관청을 함께 확인합니다.</p></li><li><span class="tag">상담 후 2 영업일</span><h3>맞춤 리포트 (PDF)</h3><p>법인 형태·주무관청·정관 핵심·일정·서류을 A4 2~4쪽으로 정리해 메일로 보내 드립니다.</p></li></ol>
-    <div class="report">
-      <h3>맞춤 리포트에 담기는 내용</h3>
-      <ul><li><b>맞는 법인 형태</b><span>사단·재단·협동조합·비영리민간단체 중 권하는 것과 그 이유</span></li><li><b>주무관청</b><span>목적사업에 맞는 허가 기관 후보</span></li><li><b>정관 핵심</b><span>목적·사업·회원·재산·임원 조항에서 미리 정할 것</span></li><li><b>설립 일정</b><span>창립총회 → 설립허가 신청 → 법인등기 → 고유번호까지의 순서</span></li><li><b>준비 서류</b><span>발기인·임원·재산 관련 서류 목록</span></li></ul>
-      
+    <div class="rform">
+      <p class="picked">무료 <b>맞춤 리포트</b>는 이런 양식으로 보내드립니다.</p>
+      <div class="rf-doc">
+        <div class="rf-top"><b>비영리법인 맞춤 리포트</b><span><svg class="rf-lg" viewBox="90 191 420 228" aria-hidden="true"><g transform="translate(300,300) scale(0.98) translate(-513,-327)"><path d="M 459.4,420 L 576.2,285 Q 587.4,270 598.6,285 L 710.6,420 Z" fill="#5BBCC8"/><path d="M 315.4,420 L 432.2,243 Q 446.6,222 461.0,243 L 568,420 Z" fill="#6CC08A"/><path d="M 341.0,432 Q 512.2,400 683.4,432 Q 512.2,414 341.0,432 Z" fill="#fff"/></g></svg>늘동행 행정사사무소</span></div>
+        <div class="rf-meta"><span>단체명<i></i></span><span>활동 분야<i></i></span><span>신청일<i></i></span></div>
+        <div class="rf-sec"><h4><em>1</em>맞는 법인 형태</h4><p>사단 · 재단 · 협동조합 · 비영리민간단체 중 권하는 것과 그 이유</p><div class="rf-cells"><span>권하는 형태<i></i></span><span>이유<i></i></span></div></div>
+        <div class="rf-sec"><h4><em>2</em>주무관청</h4><p>목적사업에 맞는 허가 기관 후보</p><i class="ln"></i></div>
+        <div class="rf-sec"><h4><em>3</em>정관 핵심</h4><p>목적 · 사업 · 회원 · 재산 · 임원 조항에서 미리 정할 것</p><i class="ln"></i></div>
+        <div class="rf-sec"><h4><em>4</em>설립 일정</h4><p>설립까지의 순서와 예상 기간</p><div class="rf-path"><span>창립총회</span><span>설립허가</span><span>법인등기</span><span>고유번호</span></div></div>
+        <div class="rf-sec"><h4><em>5</em>준비 서류</h4><p>발기인 · 임원 · 재산 관련 서류 목록</p><div class="rf-chk"><span>갖춘 것<i></i><i></i></span><span>더 필요한 것<i></i><i></i></span></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -600,7 +658,7 @@ footer{font-size:16.5px}
   <div class="wrap">
     <p class="stepno" id="apply-step">3단계</p>
     <h2>무료 리포트 신청</h2>
-    <p class="sub">아래를 채우고 <b>보내기</b>를 누르시면 카카오톡·문자·메일로 보낼 수 있는 단추가 나옵니다.</p>
+    <p class="picked">아래를 채우고 <b>보내기</b>를 누르시면 진단해 드립니다.</p>
 
     <div class="formwrap">
       <form class="panel" id="f" novalidate>
@@ -627,9 +685,9 @@ footer{font-size:16.5px}
         </div>
 
         <div class="field">
-          <label for="product"><span id="lb-product">주요 생산품</span> <span class="req">*</span></label>
+          <label for="product"><span id="lb-product">주요 품목</span> <span class="req">*</span></label>
           <input id="product" name="product" type="text" placeholder="예: 금속제울타리, 배전반, 제수밸브, 사무용 의자">
-          <p class="hint" id="hint-product">제품명을 적어 주시면 그 품목의 공공시장 거래액을 뽑아 드립니다.</p>
+          <p class="hint" id="hint-product">제품명을 적어 주시면 진입·성장 전략을 설계해 드립니다.</p>
         </div>
 
         <div class="row2">
@@ -726,40 +784,40 @@ footer{font-size:16.5px}
         </div>
         <div class="panel">
           <h3>이런 분께 특히 도움이 됩니다</h3>
-          <ul data-tab="tp1" style="margin:8px 0 0; padding-left:18px; color:var(--ink-2); font-size:15px">
-            <li>제품은 있는데 공공 납품은 해 본 적 없는 경우</li>
-            <li>나라장터 등록만 해 두고 멈춰 있는 경우</li>
-            <li>마스에 올리고 싶은데 우리 품목 구매공고가 없는 경우</li>
+          <ul class="who" data-tab="tp1" style="margin:8px 0 0; padding-left:18px; color:var(--ink-2)">
+            <li>제품은 있는데 공공 납품 경험이 없는 경우</li>
+            <li>나라장터 등록만 하고 멈춰 있는 경우</li>
+            <li>마스를 원하나 구매공고가 없는 경우</li>
             <li>마스 계약은 있는데 주문이 거의 없는 경우</li>
-            <li>2단계경쟁에서 번번이 선정되지 못하는 경우</li>
-            <li>입찰에 참여해도 적격심사에서 밀리는 경우</li>
-            <li>직접생산확인·인증 때문에 막혀 있는 경우</li>
-            <li>특허·기술인증은 있는데 공공 판로로 잇지 못한 경우</li>
+            <li>2단계경쟁에서 번번이 떨어지는 경우</li>
+            <li>입찰에서 적격심사에 밀리는 경우</li>
+            <li>직접생산확인·인증에 막혀 있는 경우</li>
+            <li>특허·기술인증을 판로로 잇지 못한 경우</li>
             <li>우수제품·혁신제품 지정을 준비하는 경우</li>
-            <li>여성·장애인·사회적기업 등 우선구매 대상인지 알고 싶은 경우</li>
+            <li>여성·장애인기업 등 우선구매가 궁금한 경우</li>
           </ul>
-          <ul data-tab="tp2" hidden style="margin:8px 0 0; padding-left:18px; color:var(--ink-2); font-size:15px">
-            <li>여성·장애인기업 등 받을 수 있는 확인이 있는지 모르는 경우</li>
-            <li>공공기관에 팔려는데 필요한 인증이 무엇인지 막막한 경우</li>
-            <li>신청했다가 서류 보완 요구로 멈춰 있는 경우</li>
-            <li>인허가(HACCP·의료기기·건설업 등) 요건을 먼저 확인하고 싶은 경우</li>
+          <ul class="who" data-tab="tp2" hidden style="margin:8px 0 0; padding-left:18px; color:var(--ink-2)">
+            <li>받을 수 있는 확인이 무엇인지 모르는 경우</li>
+            <li>공공 판매에 필요한 인증이 막막한 경우</li>
+            <li>서류 보완 요구로 신청이 멈춘 경우</li>
+            <li>HACCP·의료기기 등 인허가가 궁금한 경우</li>
             <li>벤처기업·이노비즈 확인을 준비하는 경우</li>
-            <li>성능인증·신제품(NEP)으로 공공 판로를 열고 싶은 경우</li>
-            <li>기업부설연구소를 세우려는데 인력·공간 요건이 궁금한 경우</li>
-            <li>공장등록·직접생산확인을 받아야 하는 경우</li>
+            <li>성능인증·NEP로 공공 판로를 열려는 경우</li>
+            <li>기업부설연구소 요건이 궁금한 경우</li>
+            <li>공장등록·직접생산확인이 필요한 경우</li>
             <li>수의계약 대상이 되는 확인을 찾는 경우</li>
-            <li>확인서 유효기간이 다가와 다시 받아야 하는 경우</li>
+            <li>확인서 유효기간이 다가온 경우</li>
           </ul>
-          <ul data-tab="tp3" hidden style="margin:8px 0 0; padding-left:18px; color:var(--ink-2); font-size:15px">
-            <li>단체를 법인으로 만들고 싶은데 어떤 형태가 맞는지 모르는 경우</li>
-            <li>주무관청이 어디인지, 허가가 날지 먼저 알고 싶은 경우</li>
-            <li>정관·창립총회 회의록을 어떻게 써야 할지 막막한 경우</li>
-            <li>설립 후 기부금단체 지정·수익사업까지 생각하는 경우</li>
-            <li>임의단체로 활동하다 법인 전환을 고민하는 경우</li>
-            <li>비영리민간단체 등록과 법인 설립 사이에서 고민하는 경우</li>
-            <li>협동조합·사회적협동조합 설립을 준비하는 경우</li>
-            <li>보조금·공모사업 신청 자격을 갖추고 싶은 경우</li>
-            <li>정관 변경·임원 변경 등 주무관청 절차가 막막한 경우</li>
+          <ul class="who" data-tab="tp3" hidden style="margin:8px 0 0; padding-left:18px; color:var(--ink-2)">
+            <li>어떤 법인 형태가 맞는지 모르는 경우</li>
+            <li>주무관청과 허가 가능성이 궁금한 경우</li>
+            <li>정관·창립총회 회의록이 막막한 경우</li>
+            <li>기부금단체 지정·수익사업까지 생각하는 경우</li>
+            <li>임의단체를 법인으로 바꾸려는 경우</li>
+            <li>민간단체 등록과 법인 설립을 고민하는 경우</li>
+            <li>협동조합·사회적협동조합을 준비하는 경우</li>
+            <li>보조금·공모사업 자격을 갖추려는 경우</li>
+            <li>정관·임원 변경 절차가 막막한 경우</li>
           </ul>
         </div>
       </div>
@@ -771,7 +829,7 @@ footer{font-size:16.5px}
   <div class="wrap">
     <div>
       <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px">
-        <b style="margin-bottom:0"><a href="index.html" style="color:#fff;text-decoration:none">늘동행 행정사사무소</a></b>
+        <b style="margin-bottom:0"><a href="index.html" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px"><svg viewBox="90 191 420 228" aria-hidden="true" style="height:22px;width:auto;flex:none"><g transform="translate(300,300) scale(0.98) translate(-513,-327)"><path d="M 459.4,420 L 576.2,285 Q 587.4,270 598.6,285 L 710.6,420 Z" fill="#5BBCC8"/><path d="M 315.4,420 L 432.2,243 Q 446.6,222 461.0,243 L 568,420 Z" fill="#6CC08A"/><path d="M 341.0,432 Q 512.2,400 683.4,432 Q 512.2,414 341.0,432 Z" fill="#fff"/></g></svg>늘동행 행정사사무소</a></b>
         <span style="font-size:13px;color:#9AACB5">사업자등록번호 635-08-03570</span>
       </div>
       <div class="src">
@@ -978,7 +1036,7 @@ if(window.wcs && !window.NDH_ME) { wcs_do(); }  // 내 기기는 네이버 통�
   if(!q)return; var D=null,cur=[],sel=-1;
   function won(m){ if(m>=10000){var e=m/10000;return (e>=100?Math.round(e).toLocaleString():e.toFixed(1))+'억원';} return Math.round(m).toLocaleString()+'만원'; }
   fetch('data/market.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
-    D=d; src.textContent='자료: '+d.source+' · 기간 '+d.period+' · '+d.count.toLocaleString()+'개 품목(기간 합계 1천만원 이상).';
+    D=d; src.textContent='자료: 조달청 납품요구 '+d.period;
     
   }).catch(function(){src.textContent='자료를 불러오지 못했습니다. 아래로 신청해 주시면 직접 뽑아 드립니다.';});
   function find(s){ s=s.replace(/\s/g,''); if(!s||!D)return[]; var a=[],b=[];
@@ -1056,7 +1114,7 @@ if(window.wcs && !window.NDH_ME) { wcs_do(); }  // 내 기기는 네이버 통�
     // 갖춘 것
     if(reg==='mfg'||reg==='sup')add(have,'나라장터 입찰참가자격 등록'+(reg==='sup'?' (공급)':''));
     if(perf==='1'||perf==='3')add(have,'공공기관 납품 실적 '+(perf==='3'?'3건 이상':'1~2건'));
-    [['sme','중소기업확인서'],['pri','여성 · 장애인 · 사회적기업 확인'],['ven','벤처 · 창업기업 확인'],['dpc','직접생산확인증명서'],['test','공인 시험성적서'],['ks','KS · 단체표준 인증'],['pat','특허'],['tech','성능인증 · NEP 등 기술인증'],['env','환경표지 · 우수재활용(GR) 인증'],['mas','마스 계약'],['excl','우수제품 지정'],['inno','혁신제품 지정'],['qa','품질보증조달물품 지정'],['gpass','G-PASS 기업 지정'],['vn','벤처나라 지정']].forEach(function(x){if(h(x[0]))add(have,x[1]);});
+    [['sme','중소기업확인서'],['pri','여성 · 장애인 · 사회적기업 확인'],['ven','벤처 · 창업기업 확인'],['dpc','직접생산확인증명서'],['test','공인 시험성적서'],['ks','KS · 단체표준 인증'],['pat','특허'],['mas','마스 계약'],['excl','우수제품 지정'],['inno','혁신제품 지정'],['vn','벤처나라 지정']].forEach(function(x){if(h(x[0]))add(have,x[1]);});
     if(cr==='ok')add(have,'신용평가등급 B- 이상');
     // 기타 · 모름 답
     if(mk==='etc'||mk==='unk')add(chk,'생산 방식 · 공장등록','');
@@ -1382,8 +1440,8 @@ function pick(n){var e=root.querySelector('input[name="'+n+'"]:checked');return 
 <script>
 /* 11/30 분야별 신청서: 공공조달 · 기업행정 · 비영리법인에 맞게 항목 이름·필수·선택지를 바꿈 */
 window.FORMSET = {
- tp1:{title:'공공조달 무료 리포트 신청',company:'회사명',creq:true,cph:'(주)○○산업',name:'담당자 성함',product:'주요 생산품',pph:'예: 금속제울타리, 배전반, 제수밸브, 사무용 의자',
-      hint:'제품명을 적어 주시면 그 품목의 공공시장 거래액을 뽑아 드립니다.',area:'공장 소재지',emp:'종업원 수',
+ tp1:{title:'공공조달 무료 리포트 신청',company:'회사명',creq:true,cph:'(주)○○산업',name:'담당자 성함',product:'주요 품목',pph:'예: 금속제울타리, 배전반, 제수밸브, 사무용 의자',
+      hint:'제품명을 적어 주시면 진입·성장 전략을 설계해 드립니다.',area:'공장 소재지',emp:'종업원 수',
       emps:['2~5명','6~9명','10~19명','20~49명','50~100명','100명 초과'],
       wants:[['시장 리포트','우리 품목 시장 리포트',1],['진입 점검','공공조달 진입 가능성 점검'],['기존 계약 활성화','이미 계약은 있는데 주문이 없음']],
       lab:{company:'회사명',product:'생산품',area:'소재지',emp:'종업원'}},
