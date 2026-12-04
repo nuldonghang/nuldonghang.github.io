@@ -581,6 +581,12 @@ section.block.ph{padding-top:0}
 }
 @media (min-width:1181px){.nav .item > a[href="#about"],.nav .item > a[href="#fields"],.nav .item > a[href="#contact"]{cursor:default}}  /* 11/30 PC 「사무소 소개」 머리 단추는 이동 없음 */
 .about-facts{margin-bottom:56px}  /* 11/30 대표 소개 맨 위 숫자 카드 */
+/* 12/4 다섯째 카드 「협력 파트너사」 추가 → PC 5칸, 태블릿 2칸에서는 홀수 칸이 왼쪽 */
+.about-facts .facts{grid-template-columns:repeat(5,1fr)}
+.about-facts .facts > div{padding-left:22px;padding-right:22px}
+.about-facts .facts > div:first-child{padding-left:0}
+@media (max-width:980px){.about-facts .facts{grid-template-columns:repeat(2,1fr)}.about-facts .facts > div:nth-child(odd){border-left:0;padding-left:0}.about-facts .facts > div:nth-child(even){border-left:1px solid var(--rule);padding-left:22px}}
+@media (max-width:520px){.about-facts .facts{grid-template-columns:1fr}.about-facts .facts > div:nth-child(even){border-left:0;padding-left:0}}
 html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 스크롤 막대가 사라지며 화면이 옆으로 밀리던 문제 */
 /* ── 휴대폰 전용(760px 이하) — PC·태블릿 화면에는 영향 없음 (2026-11-28) ── */
 .m-apply{display:none}
@@ -745,7 +751,8 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
         <div><dt>중앙부처 근무</dt><dd class="big num"><span data-count="25">25</span><small>년</small></dd><dd><p>조달청과 과학기술정보통신부 등 중앙부처에서 쌓은 실무 경력</p></dd></div>
         <div><dt>조달청 근무 부서</dt><dd class="words">구매사업국<br>서울지방조달청<br>조달품질원 등</dd><dd><p>구매·계약·품질 현장에서 서류를 직접 심사</p></dd></div>
         <div><dt>보유 자격</dt><dd class="words">행정사<br>공공조달관리사</dd><dd><p>조달청 내자구매계약관 자격</p></dd></div>
-        <div><dt>공개한 실무 글</dt><dd class="big num"><span id="post-total">—</span><small>편</small></dd><dd><p>네이버 블로그에 연재 중인 <span style="white-space:nowrap">공공조달·행정</span> 실무 글 전체</p></dd></div>
+        <div><dt>협력 파트너사</dt><dd class="big num"><span data-count="14">14</span><small>개</small></dd><dd><p>변호사, 변리사, 법무사, 세무사 등</p></dd></div>
+        <div><dt>공개한 실무 정보</dt><dd class="big num"><span id="post-total">—</span><small>편</small></dd><dd><p>네이버 블로그에 연재 중인 <span style="white-space:nowrap">공공조달·행정</span> 실무 정보</p></dd></div>
       </dl>
     </div>
     <div class="wrap profile">
