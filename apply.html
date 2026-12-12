@@ -1340,6 +1340,8 @@ if(window.wcs && !window.NDH_ME) { wcs_do(); }  // 내 기기는 네이버 통�
     var n=0;root.querySelectorAll('#tp1 .qq').forEach(function(q){if(q.hidden)return;var b=q.querySelector('b');b.textContent=b.textContent.replace(/^\d+/,++n);});}
   window.QNUM=function(names){return names.map(function(x){var i=root.querySelector('#tp1 input[name="'+x+'"]'),b=i&&i.closest('.qq').querySelector('b');return b?b.textContent.match(/^\d+/)[0]:'';}).join('·');};
   root.querySelectorAll('#tp1 input[name="goal"],#tp1 input[name="mk"]').forEach(function(i){i.addEventListener('change',qVis);});qVis();
+  // 1번 목표를 바꾸면 2번 이후 답 · 결과 · 신청서에 담긴 체크 내용을 비운다
+  root.querySelectorAll('#tp1 input[name="goal"]').forEach(function(i){i.addEventListener('change',function(){root.querySelectorAll('#tp1 input:checked').forEach(function(o){if(o.name!=='goal')o.checked=false;});var r=document.getElementById('r1');if(r){r.hidden=true;r.innerHTML='';}window.DXCODE='';var m=document.getElementById('memo');if(m)m.value=m.value.replace(/\[체크 내용\][^\n]*\n?/,'');qVis();});});
   function won(m){ if(m>=10000){var e=m/10000;return (e>=100?Math.round(e).toLocaleString():e.toFixed(1))+'억원';} return Math.round(m).toLocaleString()+'만원'; }
   function jo(w){var c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'은':'는';}
 
