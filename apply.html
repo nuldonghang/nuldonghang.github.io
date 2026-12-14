@@ -1432,6 +1432,8 @@ function pick(n){var e=root.querySelector('input[name="'+n+'"]:checked');return 
     if(goal==='ven'){var vt=pv('vtype');
       add(chk,{inv:'벤처투자 유형 (투자금액 · 자본금 대비 비율)',rnd:'연구개발 유형 (연구소 · 전담부서 보유 · 연구개발비 기준 · 성장성 평가)',none:'혁신성장 유형 (사업계획서 · 현장실사)',unk:'가능한 벤처 유형'}[vt]);
       if(vt==='none')P.push('투자 · 연구개발 요건이 없어도 <b>혁신성장 유형</b>은 사업계획서와 현장실사로 평가받습니다.');
+      if(vt==='rnd')P.push('연구개발 유형의 연구개발비는 <b>신청일이 속한 분기의 직전 4개 분기</b>로 계산하므로 신청 시점이 결과를 바꿀 수 있습니다.');
+      if(cst==='renew'){add(chk,'재확인 요청 시기 (만료 140일 전)');P.push('벤처는 갱신이 아니라 <b>재확인</b>입니다. 만료 140일 전까지 요청해야 공백 없이 이어지고, 2027년 1월 제출분부터 재확인 수수료는 정부 지원 없이 전액 기업이 부담합니다.');}
       add(chk,'제한 업종');add(chk,'기술 · 사업성 근거 (특허 · 실적)');add(chk,'대표자 인터뷰 · 현장실사');add(chk,'확인 뒤 혜택');
       if(cst==='fail')add(chk,'재신청 가능 시기');}
     if(goal==='inno'){var ik=pv('ikind'),is=pv('iself');
@@ -1440,6 +1442,8 @@ function pick(n){var e=root.querySelector('input[name="'+n+'"]:checked');return 
       if(is==='pass')add(have,'온라인 자가진단 통과');if(is==='fail')add(todo,'자가진단 점수 보완');if(is==='no')add(todo,'온라인 자가진단');if(is==='unk')add(chk,'온라인 자가진단');
       add(chk,'현장평가');if(ik!=='main')add(chk,'기술 등급 평가');
       if(h('ven'))add(chk,'벤처 확인 기업 병행 신청');
+      add(chk,'최근 3년 체불 명단공개 · 산재 공표 · 공정거래 시정명령 · 보조금 참여제한 여부');if(ik==='main')add(chk,'부채비율 1,000% · 완전자본잠식 여부');
+      if(cst==='renew'){add(chk,'연장 신청 시기 (만료 90일 전 ~ 35일 전)');P.push('연장은 <b>만료 35일 전까지</b> 신청해야 유효기간이 끊기지 않습니다. 만료 뒤 30일이 지나면 신규로 다시 받아야 합니다.');}
       add(chk,'확인 뒤 혜택 (입찰 가점 등)');}
     if(goal==='rnd'){var rp=pv('rppl'),rs=pv('rspace');
       if(rp==='0')add(todo,'연구전담요원 확보');
@@ -1448,8 +1452,8 @@ function pick(n){var e=root.querySelector('input[name="'+n+'"]:checked');return 
       if(rp==='3'){add(have,'연구 전담 인력 3명 이상');add(chk,'기업 규모별 인원 기준');}
       if(rp==='unk')add(chk,'연구 전담 인력');
       add(chk,'연구전담요원 자격 (학위 · 경력)');add(chk,'겸직 여부');
-      if(rs==='room')add(have,'독립 연구 공간');if(rs==='part')add(chk,'칸막이 구획 인정 여부');if(rs==='no')add(todo,'독립 연구 공간');if(rs==='unk')add(chk,'연구 공간');
-      add(chk,'도면 · 사진 · 연구기자재');add(chk,'인정 뒤 변경신고 · 연구활동 보고');
+      if(rs==='room')add(have,'독립 연구 공간');if(rs==='part'){add(chk,'칸막이 구획 인정 여부 (연구 공간 50㎡ 기준)');P.push('칸막이 구분은 연구 공간을 <b>50㎡ 넘게 확보할 수 없는</b> 중소 · 벤처기업 등에만 인정됩니다. 천장까지 막지 못하면 2m 이상 벽체와 별도 출입문이 필요합니다.');}if(rs==='no')add(todo,'독립 연구 공간');if(rs==='unk')add(chk,'연구 공간');
+      add(chk,'건물 용도 (주거용 · 가건물 불가)');add(chk,'도면 · 사진 · 연구기자재');add(chk,cst==='have'?'매년 4월 연구개발활동조사 · 30일 안 변경신고':'인정 뒤 변경신고 · 연구활동 보고');
       if(h('ven'))P.push('벤처기업은 연구전담요원 <b>2명 이상</b>이면 기업부설연구소를 세울 수 있습니다.');
       if(rp==='1'||rp==='2')P.push('인원 · 공간이 연구소 기준에 모자라면 <b>연구개발전담부서</b>로 먼저 신고하는 방법이 있습니다.');}
     if(goal==='tech'){var pr=pv('bprod');
