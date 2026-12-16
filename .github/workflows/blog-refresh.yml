@@ -1,0 +1,27 @@
+name: 블로그 편수 매일 갱신
+on:
+  schedule:
+    # 협정세계시 기준. 한국 08:17 / 08:47 / 10:17 (GitHub 예약은 늦거나 빠질 수 있어 세 번)
+    - cron: "17 23 * * *"
+    - cron: "47 23 * * *"
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: blog-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/refresh.py
+      - name: 바뀐 내용이 있으면 올리기
+        run: |
+          # 손으로 실행할 때는 바뀐 내용이 없어도 빈 커밋을 올려, 올리기와 게시가 되는지 확인한다
+          if git diff --quiet -- index.html && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit --allow-empty -m "블로그 편수·최근 글 자동 갱신"
+          git push
