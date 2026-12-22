@@ -236,6 +236,19 @@ $("bDel").onclick = () => {
   알림("작성한 내용을 지웠습니다.");
 };
 그리기(); 갱신();
+// 전용 링크(#k=열쇠)로 열면 사업자등록증 내용을 풀어 빈칸에 채운다. 열쇠가 없으면 빈 양식 그대로 쓴다
+const 잠금 = "pxVtOoyKlXNgA2ODeaEXE32liXmZfVIb3iOQ1M12y3yQOBqjJY9F1eD4xz9eemSBJ2jp9WR1OIgancAaRLHIGOw/jilDq37UF19j2Yg/XljkOidEDjlDIvRf2pC3Zrk4a9koayKbQJtdvVqe0+dLlbm0nAVOMzerkjbVy4tblZmzbkoYibtaQC08WOX2aA+I0Cq1QWuSTgekb3Q6lviQtVBmaQhur1RpVQ==";
+async function 미리채우기() {
+  const h = location.hash.match(/^#k=([0-9a-f]{32})$/); if (!h) return;
+  try {
+    const 바이트 = Uint8Array.from(atob(잠금), c => c.charCodeAt(0)), 열쇠 = Uint8Array.from(h[1].match(/../g), x => parseInt(x, 16));
+    const key = await crypto.subtle.importKey("raw", 열쇠, "AES-GCM", false, ["decrypt"]);
+    const d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: 바이트.slice(0, 12)}, key, 바이트.slice(12))));
+    for (const q of 절[0].q) if (d[q.k]) { q.v = d[q.k]; if (!f.elements[q.k].value) f.elements[q.k].value = d[q.k]; }
+    절[0].d = "사업자등록증을 보고 미리 적었습니다. 다르면 고쳐 주세요."; 절[0].el.querySelector(".desc").textContent = 절[0].d; 갱신();
+  } catch (e) { 알림("미리 적은 내용을 불러오지 못했습니다. 직접 적어 주세요."); }
+}
+미리채우기(); addEventListener("hashchange", 미리채우기);
 </script>
 </body>
 </html>
