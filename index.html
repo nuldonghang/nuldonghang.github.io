@@ -888,6 +888,7 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
     <div class="wrap">
 <!--BLOG:START-->
       <ul class="posts" id="post-list" aria-label="최근 실무 글">
+        <li><a href="https://blog.naver.com/nuldonghang/224527611950" target="_blank" rel="noopener"><span class="thumb tcard"><span class="tc-tag">공공조달 기타</span><strong class="tc-title">사전규격 공개 단계부터 철저히 검증하셔야 하셔야 합니다</strong></span><time datetime="2026-12-23">2026.12.23</time></a></li>
         <li><a href="https://blog.naver.com/nuldonghang/224526461858" target="_blank" rel="noopener"><span class="thumb tcard"><span class="tc-tag">인허가·등록·인증</span><strong class="tc-title">메인비즈 평가기관은 신청 기업이 직접 고를 수 있습니다</strong></span><time datetime="2026-12-22">2026.12.22</time></a></li>
         <li><a href="https://blog.naver.com/nuldonghang/224524691786" target="_blank" rel="noopener"><span class="thumb tcard"><span class="tc-tag">인허가·등록·인증</span><strong class="tc-title">이노비즈 인증의 실질적인 인증여부는 현장평가가 좌우합니다</strong></span><time datetime="2026-12-21">2026.12.21</time></a></li>
         <li><a href="https://blog.naver.com/nuldonghang/224521881777" target="_blank" rel="noopener"><span class="thumb tcard"><span class="tc-tag">인허가·등록·인증</span><strong class="tc-title">어떤 인증을 먼저 받아야 하는지는 발주기관에 따라 다릅니다</strong></span><time datetime="2026-12-18">2026.12.18</time></a></li>
@@ -899,9 +900,8 @@ html{scrollbar-gutter:stable}  /* 11/30 짧은 페이지(상담 문의)에서 �
         <li><a href="https://blog.naver.com/nuldonghang/224512124041" target="_blank" rel="noopener"><span class="thumb tcard"><span class="tc-tag">적격심사</span><strong class="tc-title">신용평가등급이 낮으면 적격심사 통과 구간이 좁아집니다</strong></span><time datetime="2026-12-11">2026.12.11</time></a></li>
         <li><a href="https://blog.naver.com/nuldonghang/224509577598" target="_blank" rel="noopener"><span class="thumb tcard"><span class="tc-tag">협상에의한계약</span><strong class="tc-title">협상에 의한 계약의 제안요청서는 평가항목부터 확인하세요</strong></span><time datetime="2026-12-09">2026.12.09</time></a></li>
         <li><a href="https://blog.naver.com/nuldonghang/224508126177" target="_blank" rel="noopener"><span class="thumb tcard"><span class="tc-tag">수의계약</span><strong class="tc-title">수의계약 업체로 선정되는 기준은 금액마다 다릅니다</strong></span><time datetime="2026-12-08">2026.12.08</time></a></li>
-        <li><a href="https://blog.naver.com/nuldonghang/224506760101" target="_blank" rel="noopener"><span class="thumb tcard"><span class="tc-tag">우수제품</span><strong class="tc-title">우수조달물품 수의계약은 납품요구 금액에 제한이 없습니다</strong></span><time datetime="2026-12-07">2026.12.07</time></a></li>
       </ul>
-      <p class="synced" data-total="142">네이버 블로그 전체 142편 중 최근 12편 · 2026.12.23 기준</p>
+      <p class="synced" data-total="143">네이버 블로그 전체 143편 중 최근 12편 · 2026.12.23 기준</p>
 <!--BLOG:END-->
       <div class="slide-foot">
         <div class="arrows">
@@ -1173,7 +1173,7 @@ document.addEventListener('click',function(e){
 <script>
 // 12/2 「내 기기」 표시: 주소 끝에 ?me=on 을 한 번 열면 그 브라우저는 통계에서 빠짐(?me=off 로 해제) · 저장소와 쿠키 두 곳에 적어 하나가 지워져도 되살림
 (function(){try{var C='ndh_me=1; max-age=315360000; path=/; SameSite=Lax',ck=/(?:^|; )ndh_me=1/.test(document.cookie),ls=localStorage.getItem('ndh_me')==='1',q=location.search.match(/[?&]me=(on|off)\b/);if(q){if(q[1]==='on'){ls=ck=true;}else{ls=ck=false;localStorage.removeItem('ndh_me');document.cookie='ndh_me=; max-age=0; path=/';}alert(q[1]==='on'?'이 브라우저는 이제 방문 통계에서 빠집니다.':'이 브라우저도 다시 방문 통계에 잡힙니다.');history.replaceState(null,'',location.pathname+location.hash);}window.NDH_ME=ls||ck;if(window.NDH_ME){localStorage.setItem('ndh_me','1');document.cookie=C;}}catch(e){}})();
-if(window.NDH_ME||location.hostname==='127.0.0.1'||location.hostname==='localhost') window['ga-disable-G-J59RKBS5BR']=true;  // 내 기기·내 PC 시험은 통계 제외
+if(window.NDH_ME||!/(^|\.)nuldonghang\.com$/.test(location.hostname)) window['ga-disable-G-J59RKBS5BR']=true;  // 내 기기와 실제 도메인 밖(시안 파일·내 PC 시험)은 통계 제외 (2026-12-23)
 // 12/2 앱 안 브라우저(네이버 블로그·카카오톡)용: 맨 아래 바닥글을 4초 안에 5번 누르면 「내 기기」 표시 켜기/끄기
 (function(){var n=0,t=0;document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('footer')||e.target.closest('a'))return;var now=Date.now();if(now-t>4000)n=0;t=now;if(++n<5)return;n=0;try{if(window.NDH_ME){localStorage.removeItem('ndh_me');document.cookie='ndh_me=; max-age=0; path=/';window.NDH_ME=false;alert('이 브라우저도 다시 방문 통계에 잡힙니다.');}else{localStorage.setItem('ndh_me','1');document.cookie='ndh_me=1; max-age=315360000; path=/; SameSite=Lax';window.NDH_ME=true;window['ga-disable-G-J59RKBS5BR']=true;alert('이 브라우저는 이제 방문 통계에서 빠집니다.');}}catch(x){}});})();
 window.dataLayer = window.dataLayer || [];
@@ -1185,7 +1185,7 @@ gtag('config', 'G-J59RKBS5BR');
 <script>
 if(!wcs_add) var wcs_add = {};
 wcs_add["wa"] = "1fddbdc3081eab0";
-if(window.wcs && !window.NDH_ME) { wcs_do(); }  // 내 기기는 네이버 통계도 제외
+if(window.wcs && !window.NDH_ME && /(^|\.)nuldonghang\.com$/.test(location.hostname)) { wcs_do(); }  // 내 기기와 실제 도메인 밖(시안 파일·내 PC 시험)은 네이버 통계도 제외 (2026-12-23)
 </script>
 </body>
 </html>
